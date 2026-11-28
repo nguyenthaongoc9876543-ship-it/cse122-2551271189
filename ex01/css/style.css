@@ -1,0 +1,55 @@
+/* ===== Căn giữa khung thơ bằng Flexbox ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Khung bao bài thơ ===== */
+.khung-tho {
+  width: 640px;
+  max-width: 90%;
+  padding: 24px;
+  background: #FFFFE7;
+  border: 1px solid #9E9E9E;
+  border-radius: 64px;
+  text-align: center;
+}
+
+/* ===== Tiêu đề bài thơ ===== */
+.khung-tho h1 {
+  margin: 0 0 20px;
+  padding: 6px 0;
+  font-size: 26px;
+  color: #D40000;
+  background: #FFD9E6;
+}
+
+/* ===== Khổ thơ (dùng chung) ===== */
+.kho {
+  margin: 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* Khổ 1 và khổ 3: chữ xanh */
+.kho.xanh {
+  color: #00833C;
+}
+
+/* Khổ 2: chữ đỏ */
+.kho.do {
+  color: #D40000;
+}
+
+/* ===== Đường kẻ ngăn giữa các khổ ===== */
+hr {
+  width: 55%;
+  margin: 16px auto;
+  border: 0;
+  border-top: 1px solid #00833C;
+}
