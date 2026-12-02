@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background: #FAF3E0;
+}
+
+.trang {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 22px;
+  color: #E65100;
+  font-size: 26px;
+  text-align: center;
+}
+
+.bo-cuc {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.anh-minh-hoa {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  background: #FFFFFF;
+  border-collapse: collapse;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+thead th {
+  padding: 9px 12px;
+  background: #E65100;
+  color: #FFFFFF;
+  text-align: left;
+}
+
+thead th:first-child,
+tbody td:first-child {
+  width: 60px;
+  text-align: center;
+}
+
+tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #E0D6C2;
+}
+
+tbody tr:nth-child(odd) {
+  background: #FFFFFF;
+}
+
+tbody tr:nth-child(even) {
+  background: #FDF8EF;
+}
