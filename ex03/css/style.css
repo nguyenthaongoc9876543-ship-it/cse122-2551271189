@@ -1,3 +1,9 @@
+:root {
+  --primary: #0b3d5c;
+  --gradient-start: #7ec8e3;
+  --gradient-end: #0a5c8a;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,7 +12,7 @@ body {
   margin: 0;
   min-height: 100vh;
   padding: 28px 16px;
-  background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
+  background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
   font-family: Georgia, "Times New Roman", serif;
   display: flex;
   justify-content: center;
@@ -26,12 +32,12 @@ body {
   margin-top: 0;
   margin-bottom: 18px;
   text-align: center;
-  color: #0b3d5c;
+  color: var(--primary);
   font-size: 26px;
 }
 
 .sapo {
-  background-color: #0b3d5c;
+  background-color: var(--primary);
   color: #ffffff;
   font-style: italic;
   font-size: 14.5px;
@@ -71,7 +77,7 @@ body {
 
 .than-bai::first-letter {
   float: left;
-  color: #0b3d5c;
+  color: var(--primary);
   font-size: 3rem;
   font-weight: bold;
   line-height: 0.85;
