@@ -1,0 +1,12 @@
+# He dieu hanh
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Trinh soan thao / IDE
+.vscode/
+.idea/
+
+# tep sinh tu dong
+*.log
+tmp/
