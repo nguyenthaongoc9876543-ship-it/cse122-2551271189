@@ -83,3 +83,25 @@ body {
   line-height: 0.85;
   padding: 0.1rem 0.4rem 0 0;
 }
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .bai-viet {
+    padding: 20px 16px;
+  }
+
+  .bai-viet h1 {
+    font-size: 22px;
+  }
+
+  .anh-minh-hoa {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-bottom: 12px;
+  }
+}
