@@ -62,3 +62,22 @@ h1 {
   text-decoration: underline;
   text-align: right;
 }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #18181c;
+    color: #ececec;
+  }
+
+  h1 {
+    color: var(--pink-light);
+  }
+
+  .nhan-muc {
+    color: #2b0a16;
+  }
+
+  .ban-quyen {
+    color: #8ab4ff;
+  }
+}
