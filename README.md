@@ -21,6 +21,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 
 - `ex03/index.html` — Bài 03: Trang giới thiệu Vịnh Hạ Long
 - `ex04/index.html` — Bài 04: Trang giới thiệu thành phố Đà Nẵng
+- `ex05/index.html` — Bài 05: Công ty Hoa tươi Nhân Ái
 - `ex08/index.html` — Bài 08: Ai? Cái gì? Ở đâu? ...
 - `ex09/index.html` — Bài 09: Hồ sơ cá nhân trực tuyến (CV Online)
 
@@ -34,6 +35,8 @@ cse122-2551271189/
 │   ├── index.html      # trang chính của bài
 │   ├── css/style.css   # toàn bộ CSS của bài
 │   └── images/         # hình ảnh của bài
+├── bai5.html, bai05.html # chuyển hướng tên tệp cũ → ex05/index.html
+├── bai08.html            # chuyển hướng tên tệp cũ → ex08/index.html
 ├── README.md
 └── .gitignore
 ```
@@ -47,6 +50,10 @@ cse122-2551271189/
 ### Bài 04 — Đà Nẵng
 
 ![Giao diện bài 04 — Đà Nẵng](ex04/images/demo.png)
+
+### Bài 05 — Công ty Hoa tươi Nhân Ái
+
+![Giao diện bài 05 — Công ty Hoa tươi Nhân Ái](ex05/images/demo.png)
 
 ### Bài 08 — Ai? Cái gì? Ở đâu? ...
 
