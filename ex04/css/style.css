@@ -15,10 +15,13 @@ body {
   width: 820px;
   max-width: 100%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .dau-trang h1 {
-  margin: 0 0 16px;
+  margin: 0;
   color: #1565c0;
   font-size: 26px;
   text-align: center;
@@ -34,9 +37,14 @@ body {
   display: block;
   width: 100%;
   max-height: 280px;
-  margin: 16px 0;
+  margin: 0;
   border-radius: 8px;
   object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.anh-banner:hover {
+  transform: scale(1.02);
 }
 
 .noi-dung p {
@@ -62,4 +70,26 @@ body {
   color: #ffffff;
   font-size: 13px;
   text-align: right;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .dau-trang h1 {
+    font-size: 22px;
+  }
+
+  .anh-banner {
+    max-height: 200px;
+  }
+
+  .noi-dung p {
+    font-size: 15px;
+  }
+
+  .noi-dung p::first-letter {
+    font-size: 2.4rem;
+  }
 }
