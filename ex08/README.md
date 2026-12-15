@@ -4,7 +4,8 @@
 
 Trang tin tức tổng hợp "Ai? Cái gì? Ở đâu? ...": thanh chuyên mục điều hướng
 (Tình yêu và gia đình, Sức khỏe, Du lịch, Âm thực, Âm nhạc) và các bài viết
-ngắn kèm ảnh minh họa cho từng chuyên mục.
+ngắn kèm ảnh minh họa cho từng chuyên mục, cuối mỗi chuyên mục có liên kết
+"Về đầu trang". Chuyên mục Du lịch hiện hiển thị thông báo "Nội dung đang cập nhật.".
 
 ## Installation — Cài đặt
 
@@ -26,7 +27,8 @@ chuột phải vào `index.html` → `Open with Live Server`.
 ex08/
 ├── index.html
 ├── css/style.css
-└── images/
+├── images/
+└── README.md
 ```
 
 ## Ảnh chụp giao diện

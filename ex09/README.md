@@ -26,7 +26,8 @@ chuột phải vào `index.html` → `Open with Live Server`.
 ex09/
 ├── index.html
 ├── css/style.css
-└── images/
+├── images/
+└── README.md
 ```
 
 ## Ảnh chụp giao diện

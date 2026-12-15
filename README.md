@@ -21,6 +21,8 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 
 - `ex03/index.html` — Bài 03: Trang giới thiệu Vịnh Hạ Long
 - `ex04/index.html` — Bài 04: Trang giới thiệu thành phố Đà Nẵng
+- `ex08/index.html` — Bài 08: Ai? Cái gì? Ở đâu? ...
+- `ex09/index.html` — Bài 09: Hồ sơ cá nhân trực tuyến (CV Online)
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -45,6 +47,14 @@ cse122-2551271189/
 ### Bài 04 — Đà Nẵng
 
 ![Giao diện bài 04 — Đà Nẵng](ex04/images/demo.png)
+
+### Bài 08 — Ai? Cái gì? Ở đâu? ...
+
+![Giao diện bài 08 — Ai? Cái gì? Ở đâu? ...](ex08/images/demo.png)
+
+### Bài 09 — Hồ sơ cá nhân trực tuyến (CV Online)
+
+![Giao diện bài 09 — Hồ sơ cá nhân trực tuyến](ex09/images/demo.png)
 
 ## Author — Tác giả
 
