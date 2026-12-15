@@ -24,7 +24,7 @@ h1 {
 
 .bo-cuc-2-cot {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 170px 1fr;
   gap: 24px;
 }
 
@@ -32,6 +32,7 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 8px;
 }
 
 .nhan-muc {
@@ -60,7 +61,27 @@ h1 {
   margin: 28px 0 0;
   color: var(--link-blue);
   text-decoration: underline;
-  text-align: right;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  .trang {
+    max-width: 100%;
+  }
+
+  .bo-cuc-2-cot {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .anh-hoa {
+    width: 170px;
+    margin: 0 auto;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -79,5 +100,29 @@ h1 {
 
   .ban-quyen {
     color: #8ab4ff;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  h1 {
+    color: var(--pink-dark);
+  }
+
+  .nhan-muc {
+    color: #000000;
+  }
+
+  .ban-quyen {
+    color: var(--link-blue);
+  }
+
+  .trang {
+    max-width: 100%;
   }
 }
