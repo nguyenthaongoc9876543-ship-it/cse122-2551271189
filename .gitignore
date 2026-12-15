@@ -7,6 +7,10 @@ desktop.ini
 .vscode/
 .idea/
 
+# Phu thuoc & build
+node_modules/
+dist/
+
 # tep sinh tu dong
 *.log
 tmp/

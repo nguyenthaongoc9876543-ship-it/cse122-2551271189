@@ -1,16 +1,26 @@
 # cse122-2551271189 — Bài tập môn CSE122 (Lập trình Web)
 
-## Mô tả
+## Description — Mô tả
 
 Repository lưu các bài tập thực hành HTML/CSS của môn CSE122.
 Mỗi bài tập nằm trong một thư mục riêng `exNN` (`ex01`, `ex02`, ...) đúng quy chuẩn nộp bài:
 tệp chính luôn là `index.html`, CSS tách riêng trong `css/style.css`, hình ảnh đặt trong `images/`.
 
-## Cách chạy
+## Installation — Cài đặt
 
-Không cần cài đặt gì thêm — mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duyệt, ví dụ:
+Không cần cài đặt thêm gì — chỉ cần một trình duyệt hiện đại (Chrome, Edge, Firefox).
+Tải (clone) repository về máy:
+
+```
+git clone https://github.com/nguyenthaongoc9876543-ship-it/cse122-2551271189.git
+```
+
+## Usage — Cách sử dụng
+
+Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duyệt, ví dụ:
 
 - `ex03/index.html` — Bài 03: Trang giới thiệu Vịnh Hạ Long
+- `ex04/index.html` — Bài 04: Trang giới thiệu thành phố Đà Nẵng
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -26,11 +36,17 @@ cse122-2551271189/
 └── .gitignore
 ```
 
-## Ảnh chụp giao diện Bài 03
+## Ảnh chụp giao diện
+
+### Bài 03 — Vịnh Hạ Long
 
 ![Giao diện bài 03 — Vịnh Hạ Long](ex03/images/demo.png)
 
-## Tác giả
+### Bài 04 — Đà Nẵng
+
+![Giao diện bài 04 — Đà Nẵng](ex04/images/demo.png)
+
+## Author — Tác giả
 
 - MSSV: 2551271189
 - Môn học: CSE122 — Lập trình Web
