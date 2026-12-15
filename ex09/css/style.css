@@ -1,3 +1,9 @@
+:root {
+  --primary: #1565C0;
+  --primary-dark: #0d3f7a;
+  --chip-bg: #e3ecfb;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,11 +12,16 @@ body {
   margin: 0;
   min-height: 100vh;
   padding: 40px 16px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background: #eef1f4;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   color: #2f3a45;
+}
+
+main {
+  display: contents;
 }
 
 .the-cv {
@@ -21,12 +32,12 @@ body {
   overflow: hidden;
   border-radius: 12px;
   background: #ffffff;
-  box-shadow: 0 12px 32px rgba(13, 55, 167, 0.12);
+  box-shadow: 0 12px 32px rgba(13, 63, 122, 0.12);
 }
 
 .cot-trai {
   padding: 44px 28px;
-  background: linear-gradient(180deg, #1565C0, #0d37a7);
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
   color: #ffffff;
   text-align: center;
 }
@@ -37,7 +48,7 @@ body {
   margin: 0 auto;
   border-radius: 50%;
   background: #ffffff;
-  color: #1565C0;
+  color: var(--primary);
   font-size: 38px;
   font-weight: 700;
   display: flex;
@@ -71,6 +82,15 @@ body {
   font-size: 15px;
 }
 
+.lien-he a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lien-he a:hover {
+  text-decoration: underline;
+}
+
 .bieu-tuong {
   width: 18px;
   text-align: center;
@@ -81,15 +101,15 @@ body {
   padding: 40px 48px;
 }
 
-.cot-phai h3 {
+.cot-phai h2 {
   margin: 28px 0 14px;
   padding-bottom: 8px;
   font-size: 20px;
-  color: #1565C0;
+  color: var(--primary);
   border-bottom: 2px solid #e3ebf5;
 }
 
-.cot-phai h3:first-child {
+.cot-phai h2:first-child {
   margin-top: 0;
 }
 
@@ -111,16 +131,56 @@ body {
 .ky-nang li {
   padding: 6px 14px;
   border-radius: 999px;
-  background: #e3ecfb;
+  background: var(--chip-bg);
   color: #16375e;
   font-size: 15px;
 }
 
 .lien-ket a {
-  color: #1565C0;
+  color: var(--primary);
   text-decoration: none;
 }
 
 .lien-ket a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .the-cv {
+    grid-template-columns: 1fr;
+  }
+
+  .cot-trai {
+    padding: 32px 24px;
+  }
+
+  .cot-phai {
+    padding: 28px 24px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121820;
+    color: #e8edf2;
+  }
+
+  .the-cv {
+    background: #1b2530;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .cot-phai h2 {
+    color: #7fb8f0;
+    border-bottom-color: #2a3846;
+  }
+
+  .ky-nang li {
+    background: #22344a;
+    color: #bcd6f5;
+  }
+
+  .lien-ket a {
+    color: #7fb8f0;
+  }
 }
