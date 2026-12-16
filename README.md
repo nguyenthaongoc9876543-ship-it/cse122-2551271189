@@ -25,6 +25,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex08/index.html` — Bài 08: Ai? Cái gì? Ở đâu? ...
 - `ex09/index.html` — Bài 09: Hồ sơ cá nhân trực tuyến (CV Online)
 - `ex18/index.html` — Bài 18: Bông điên điển – Món ngon mùa nước nổi
+- `ex19/index.html` — Bài 19: Mũi Né – Huyền bí và quyến rũ
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -36,9 +37,6 @@ cse122-2551271189/
 │   ├── index.html      # trang chính của bài
 │   ├── css/style.css   # toàn bộ CSS của bài
 │   └── images/         # hình ảnh của bài
-├── bai5.html, bai05.html # chuyển hướng tên tệp cũ → ex05/index.html
-├── bai08.html            # chuyển hướng tên tệp cũ → ex08/index.html
-├── bai18.html            # chuyển hướng tên tệp cũ → ex18/index.html
 ├── README.md
 └── .gitignore
 ```
@@ -68,6 +66,10 @@ cse122-2551271189/
 ### Bài 18 — Bông điên điển – Món ngon mùa nước nổi
 
 ![Giao diện bài 18 — Bông điên điển](ex18/images/demo.png)
+
+### Bài 19 — Mũi Né – Huyền bí và quyến rũ
+
+![Giao diện bài 19 — Mũi Né](ex19/images/demo.png)
 
 ## Author — Tác giả
 
