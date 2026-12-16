@@ -1,23 +1,31 @@
+:root {
+    --orange: #E65100;
+    --green: #2E7D32;
+    --green-bg: #f4fbf4;
+    --text: #1a1a1a;
+    --page-bg: #ffffff;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: #ffffff;
-    color: #1a1a1a;
+    background: var(--page-bg);
+    color: var(--text);
     font-family: "Times New Roman", Times, serif;
 }
 
 .bai-viet {
     width: 1000px;
-    max-width: calc(100% - 40px);
+    max-width: calc(100% - 28px);
     margin: 24px auto 40px;
 }
 
 h1 {
     margin: 0;
-    color: #e65100;
+    color: var(--orange);
     font-size: 30px;
     line-height: 1.2;
 }
@@ -25,27 +33,30 @@ h1 {
 h1 span {
     display: block;
     font-size: 0.6em;
-    font-weight: 400;
 }
 
 .cot-bai {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 24px;
-    margin-top: 14px;
+    margin-top: 10px;
 }
 
 .cot-trai p {
-    margin: 0 0 18px;
+    margin: 0 0 8px;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
+}
+
+.cot-trai p:last-child {
+    margin-bottom: 0;
 }
 
 .cot-bai p:first-of-type::first-letter {
     float: left;
-    margin: 4px 6px 0 0;
-    color: #e65100;
-    font-size: 3em;
+    margin: 3px 6px 0 0;
+    color: var(--orange);
+    font-size: 2.6em;
     line-height: 0.8;
 }
 
@@ -61,16 +72,16 @@ h1 span {
 }
 
 .huong-vi {
-    margin-top: 26px;
-    padding: 20px 24px 22px;
-    border: 2px solid #2e7032;
+    margin-top: 18px;
+    padding: 12px 20px;
+    border: 2px solid var(--green);
     border-radius: 10px;
-    background: #f4faf4;
+    background: var(--green-bg);
 }
 
-.huong-vi h3 {
-    margin: 0 0 12px;
-    color: #2e7032;
+.huong-vi h2 {
+    margin: 0 0 6px;
+    color: var(--green);
     font-size: 20px;
     font-style: italic;
     font-weight: 700;
@@ -78,15 +89,15 @@ h1 span {
 
 .huong-vi ul {
     margin: 0;
-    padding-left: 22px;
+    padding-left: 10px;
     columns: 2;
-    column-gap: 48px;
+    column-gap: 24px;
 }
 
 .huong-vi li {
-    margin-bottom: 8px;
+    margin-bottom: 2px;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.55;
     break-inside: avoid;
 }
 
@@ -101,5 +112,31 @@ h1 span {
 
     .huong-vi ul {
         columns: 1;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --orange: #ff9147;
+        --green: #81c784;
+        --green-bg: #16241a;
+        --text: #ececec;
+        --page-bg: #18181c;
+    }
+}
+
+@media print {
+    :root {
+        --orange: #E65100;
+        --green: #2E7D32;
+        --green-bg: #f4fbf4;
+        --text: #1a1a1a;
+        --page-bg: #ffffff;
+    }
+
+    .bai-viet {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
     }
 }
