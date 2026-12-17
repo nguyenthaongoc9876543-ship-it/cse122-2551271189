@@ -1,3 +1,19 @@
+:root {
+  --bg: #101418;
+  --card-bg: #1c2226;
+  --btn-bg: #232b30;
+  --btn-hover: #323940;
+  --btn-border: #363d44;
+  --btn-text: #e6e6e6;
+  --accent: #0d6efd;
+  --text: #e6edf3;
+  --gold-1: #b8860b;
+  --gold-2: #f7d774;
+  --gold-3: #c99a2e;
+  --gold-4: #ffe58f;
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,8 +21,8 @@
 }
 
 body {
-  background-color: #0d1117;
-  color: #e6edf3;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   display: flex;
   justify-content: center;
@@ -14,23 +30,40 @@ body {
   min-height: 100vh;
 }
 
+.bo-loc-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: 100%;
   max-width: 900px;
-  background-color: #0d1117;
+  background-color: var(--bg);
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 26px;
 }
 
-/* Khung trưng bày ảnh ở giữa */
 .khung-anh {
   width: 480px;
+  max-width: 100%;
   min-height: 110px;
-  background-color: #1c2226;
-  border: 1px solid #2b3238;
+  background-color: var(--card-bg);
   border-radius: 12px;
   padding: 18px 24px;
   display: flex;
@@ -41,64 +74,67 @@ body {
 }
 
 .khung-anh img {
+  width: 100%;
   max-width: 240px;
   height: auto;
   display: block;
   transition: all 0.35s ease;
 }
 
-/* Dòng chữ nghệ thuật ánh kim chuyển sắc */
 .chu-nghe-thuat {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
+  font-size: 26px;
   font-style: italic;
   font-weight: bold;
-  background: linear-gradient(90deg, #b8860b, #f7d774, #c99a2e, #ffe58f);
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-2), var(--gold-3), var(--gold-4));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
 
-/* Thanh điều khiển 13 nút hiệu ứng: cố định 8 nút hàng trên, 5 nút hàng dưới */
 .thanh-nut {
-  width: 630px;
+  width: 760px;
   max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 10px 8px;
 }
 
 .btn {
-  background-color: #262c32;
-  color: #d0d7de;
-  border: 1px solid #363d44;
-  border-radius: 6px;
-  padding: 7px 14px;
-  font-size: 13px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 14px;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn:hover {
-  background-color: #323940;
+  background-color: var(--btn-hover);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .btn.active {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
-/* 13 hiệu ứng CSS3 Filter, Transform & SVG Filter */
 .fx-gray {
   filter: grayscale(1);
 }
 
 .fx-xray {
-  filter: grayscale(1) invert(1) contrast(1.2);
+  filter: grayscale(1) invert(1);
 }
 
 .fx-invert {
@@ -143,5 +179,29 @@ body {
 }
 
 .fx-alpha {
-  filter: opacity(0.45);
+  filter: opacity(0.4);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 20px 14px;
+    gap: 18px;
+  }
+
+  .khung-anh {
+    padding: 16px;
+  }
+
+  .chu-nghe-thuat {
+    font-size: 22px;
+  }
+
+  .thanh-nut {
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
 }
