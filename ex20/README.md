@@ -28,6 +28,7 @@ chuột phải vào `index.html` → `Open with Live Server`. Bấm từng nút 
 ex20/
 ├── index.html
 ├── css/style.css
+├── js/main.js
 ├── images/
 └── README.md
 ```
@@ -43,6 +44,7 @@ ex20/
 | Nút hiệu ứng | nền / chữ / bo góc | `#232b30` / `#e6e6e6` / bo góc 8px, font 14px, padding 10px 22px |
 | Nút đang chọn | nền / chữ | `#0d6efd` / `#ffffff` |
 | Hiệu ứng | giá trị CSS | Gray `grayscale(1)`, Xray `grayscale(1) invert(1)`, Invert `invert(1)`, FlipH/FlipV `scaleX/scaleY(-1)`, Glow/Shadow/Bold Shadow/DropShadow `drop-shadow(...)`, Blur `blur(3px)`, Wave SVG `feTurbulence + feDisplacementMap`, Mask `radial-gradient`, Alpha `opacity(0.4)` |
+| Chuyển động | transition | `filter`/`transform` 0.35s ease, tự tắt khi `prefers-reduced-motion: reduce` |
 | Responsive | breakpoint | ≤ 600px giảm padding/cỡ nút, khung ảnh co theo màn hình |
 
 ## Ảnh chụp giao diện
