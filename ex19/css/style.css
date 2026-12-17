@@ -44,10 +44,10 @@ body {
 }
 
 .title {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
   color: var(--gold);
-  line-height: 1.15;
+  line-height: 1.25;
   margin-bottom: 16px;
   text-shadow: 1px 1px 1px var(--title-shadow), 0 2px 6px var(--title-glow);
 }
