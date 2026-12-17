@@ -27,6 +27,24 @@ body.toi {
   --nhan: #60a5fa;
 }
 
+body.sang {
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --the: #1e293b;
+    --vien: #334155;
+    --nhan: #60a5fa;
+  }
+}
+
 .thanh-dau {
   display: flex;
   align-items: center;
@@ -65,6 +83,12 @@ body.toi {
 
 body.toi .nut-truot {
   transform: translateX(32px);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.sang) .nut-truot {
+    transform: translateX(32px);
+  }
 }
 
 .danh-sach-the {
