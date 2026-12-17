@@ -81,6 +81,11 @@ body.sang {
   background-color: #ffffff;
 }
 
+.cong-gat:focus-visible {
+  outline: 2px solid var(--nhan);
+  outline-offset: 3px;
+}
+
 body.toi .nut-truot {
   transform: translateX(32px);
 }
@@ -151,5 +156,15 @@ body,
   .trang-thai,
   .nut-truot {
     transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 14px;
+  }
+
+  .tieu-de {
+    font-size: 20px;
   }
 }
