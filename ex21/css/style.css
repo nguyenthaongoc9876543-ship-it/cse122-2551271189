@@ -7,6 +7,7 @@
   --box-bg: #FFFFFF;
   --text: #111111;
   --border: #e0e0e0;
+  --ring: #FFE082;
   --menu-w: 200px;
   --ads-w: 160px;
   --banner-h: 74px;
@@ -83,7 +84,7 @@ body {
 }
 
 .menu-list a:focus-visible {
-  outline: 2px solid var(--yellow);
+  outline: 2px solid var(--ring);
   outline-offset: -2px;
 }
 
@@ -174,6 +175,37 @@ body {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --box-bg: #1e1e1e;
+    --text: #e6e6e6;
+    --border: #3a3a3a;
+    --yellow: #5a4a12;
+    --yellow-text: #ffe082;
+  }
+}
+
+@media print {
+  body {
+    min-height: auto;
+    grid-template-columns: var(--menu-w) minmax(0, 1fr);
+    grid-template-areas:
+      "banner banner"
+      "menu main";
+  }
+
+  .banner,
+  .menu-doc {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .quang-cao {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
