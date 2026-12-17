@@ -30,6 +30,18 @@ ex19/
 └── README.md
 ```
 
+## Thông số thiết kế
+
+| Thành phần | Thuộc tính | Giá trị |
+|---|---|---|
+| Nền trang | màu nền / chữ | `#FFFFFF` / `#111111` |
+| Ảnh đồi cát | cột trái / bo góc | ~300px (ảnh gốc 500×325), bo góc 8px, có bóng đổ |
+| Tiêu đề | màu / cỡ chữ | `#C9A227`, 28px, in đậm, đổ bóng chữ |
+| Khối nội dung | viền / nền / bo góc | nét đứt 2px `#E07B00`, nền `#FFFFFF`, bo góc 8px |
+| Đoạn văn | cỡ chữ / giãn dòng | 17px, line-height 1.72 |
+| Từ nhấn mạnh | màu / kiểu | `#C62828`, in đậm |
+| Responsive | breakpoint | ≤ 760px xếp 1 cột |
+
 ## Ảnh chụp giao diện
 
 ![Giao diện bài 19 — Mũi Né – Huyền bí và quyến rũ](images/demo.png)
