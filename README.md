@@ -26,6 +26,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex09/index.html` — Bài 09: Hồ sơ cá nhân trực tuyến (CV Online)
 - `ex18/index.html` — Bài 18: Bông điên điển – Món ngon mùa nước nổi
 - `ex19/index.html` — Bài 19: Mũi Né – Huyền bí và quyến rũ
+- `ex20/index.html` — Bài 20: Hiệu ứng ảnh với CSS Filter
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -70,6 +71,10 @@ cse122-2551271189/
 ### Bài 19 — Mũi Né – Huyền bí và quyến rũ
 
 ![Giao diện bài 19 — Mũi Né](ex19/images/demo.png)
+
+### Bài 20 — Hiệu ứng ảnh với CSS Filter
+
+![Giao diện bài 20 — Phòng thí nghiệm hiệu ứng ảnh](ex20/images/demo.png)
 
 ## Author — Tác giả
 
