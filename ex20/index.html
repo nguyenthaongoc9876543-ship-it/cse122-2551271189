@@ -7,6 +7,7 @@
   <meta name="description" content="Phòng thí nghiệm hiệu ứng ảnh với CSS3 filter, transform và SVG filter: 13 hiệu ứng Gray, Xray, Invert, FlipH, FlipV, Glow, Shadow, Blur, Wave, Mask, Alpha.">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <svg class="bo-loc-svg" aria-hidden="true" focusable="false">
@@ -42,22 +43,5 @@
       <button type="button" class="btn" data-fx="fx-alpha" aria-pressed="false">Alpha</button>
     </div>
   </main>
-
-  <script>
-    const buttons = document.querySelectorAll(".thanh-nut .btn");
-    const targetImg = document.getElementById("anh-hieu-ung");
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
-        targetImg.className = btn.dataset.fx;
-      });
-    });
-  </script>
 </body>
 </html>
