@@ -28,6 +28,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex19/index.html` — Bài 19: Mũi Né – Huyền bí và quyến rũ
 - `ex20/index.html` — Bài 20: Hiệu ứng ảnh với CSS Filter
 - `ex21/index.html` — Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid
+- `ex22/index.html` — Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -80,6 +81,12 @@ cse122-2551271189/
 ### Bài 21 — Bố cục cổng thông tin 4 vùng với CSS Grid
 
 ![Giao diện bài 21 — Hệ thống bài tập Lập trình Web](ex21/images/demo.png)
+
+### Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
+
+![Giao diện bài 22 — Chế độ Tối](ex22/images/demo-toi.png)
+
+![Giao diện bài 22 — Chế độ Sáng](ex22/images/demo-sang.png)
 
 ## Author — Tác giả
 
