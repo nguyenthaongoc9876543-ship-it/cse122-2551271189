@@ -1,0 +1,8 @@
+{
+  "name": "cse122-ex22-dark-light-theme",
+  "version": "1.0.0",
+  "description": "Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables và JavaScript",
+  "private": true,
+  "author": "MSSV 2551271189 — CSE122",
+  "license": "UNLICENSED"
+}
