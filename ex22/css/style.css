@@ -102,3 +102,30 @@ code {
   font-size: 13px;
   opacity: 0.75;
 }
+
+body,
+.tieu-de,
+.cong-gat,
+.the,
+.the h2,
+.the p,
+.trang-thai {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.nut-truot {
+  transition: transform 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .tieu-de,
+  .cong-gat,
+  .the,
+  .the h2,
+  .the p,
+  .trang-thai,
+  .nut-truot {
+    transition: none;
+  }
+}
