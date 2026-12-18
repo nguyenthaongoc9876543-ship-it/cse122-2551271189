@@ -29,6 +29,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex20/index.html` — Bài 20: Hiệu ứng ảnh với CSS Filter
 - `ex21/index.html` — Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid
 - `ex22/index.html` — Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
+- `ex23/index.html` — Bài 23: Thư viện ảnh hiệu ứng Hover
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -87,6 +88,10 @@ cse122-2551271189/
 ![Giao diện bài 22 — Chế độ Tối](ex22/images/demo-toi.png)
 
 ![Giao diện bài 22 — Chế độ Sáng](ex22/images/demo-sang.png)
+
+### Bài 23 — Thư viện ảnh hiệu ứng Hover
+
+![Giao diện bài 23 — Thư viện ảnh hiệu ứng Hover](ex23/images/demo.png)
 
 ## Author — Tác giả
 
