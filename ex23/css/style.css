@@ -81,3 +81,15 @@ body {
   font-weight: bold;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 22%);
 }
+
+@media (max-width: 768px) {
+  .thu-vien {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .thu-vien {
+    grid-template-columns: 1fr;
+  }
+}
