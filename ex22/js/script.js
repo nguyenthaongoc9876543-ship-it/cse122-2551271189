@@ -40,3 +40,7 @@ media.addEventListener("change", () => {
     hienThi();
   }
 });
+
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => body.classList.add("hieu-ung"));
+});

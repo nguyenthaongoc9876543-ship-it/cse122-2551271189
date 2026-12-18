@@ -4,6 +4,7 @@
   --the: #f1f5f9;
   --vien: #e2e8f0;
   --nhan: #2563eb;
+  --cham: #ffffff;
 }
 
 * {
@@ -78,7 +79,7 @@ body.sang {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--cham);
 }
 
 .cong-gat:focus-visible {
@@ -132,29 +133,29 @@ code {
   opacity: 0.75;
 }
 
-body,
-.tieu-de,
-.cong-gat,
-.the,
-.the h2,
-.the p,
-.trang-thai {
+body.hieu-ung,
+body.hieu-ung .tieu-de,
+body.hieu-ung .cong-gat,
+body.hieu-ung .the,
+body.hieu-ung .the h2,
+body.hieu-ung .the p,
+body.hieu-ung .trang-thai {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.nut-truot {
+body.hieu-ung .nut-truot {
   transition: transform 0.25s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body,
-  .tieu-de,
-  .cong-gat,
-  .the,
-  .the h2,
-  .the p,
-  .trang-thai,
-  .nut-truot {
+  body.hieu-ung,
+  body.hieu-ung .tieu-de,
+  body.hieu-ung .cong-gat,
+  body.hieu-ung .the,
+  body.hieu-ung .the h2,
+  body.hieu-ung .the p,
+  body.hieu-ung .trang-thai,
+  body.hieu-ung .nut-truot {
     transition: none;
   }
 }
