@@ -26,6 +26,24 @@ body {
   padding: 34px 16px 30px;
 }
 
+.tieu-de-trang {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.tieu-de-trang h1 {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--chu);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.phu-de {
+  font-size: 14px;
+  color: var(--chu-mo);
+}
+
 .thu-vien {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -36,6 +54,8 @@ body {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: var(--bo-goc);
+  box-shadow: 0 6px 18px var(--bong);
 }
 
 .o-anh img {
