@@ -66,8 +66,14 @@ body {
   transition: transform var(--thoi-gian) ease;
 }
 
-.o-anh:hover img {
+.o-anh:hover img,
+.o-anh:focus-visible img {
   transform: scale(1.12);
+}
+
+.o-anh:focus-visible {
+  outline: 2px solid var(--nhan);
+  outline-offset: 3px;
 }
 
 .lop-phu {
@@ -91,5 +97,16 @@ body {
 @media (max-width: 480px) {
   .thu-vien {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .o-anh img {
+    transition: none;
+  }
+
+  .o-anh:hover img,
+  .o-anh:focus-visible img {
+    transform: none;
   }
 }
