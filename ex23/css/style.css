@@ -88,6 +88,16 @@ body {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 22%);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --chu-mo: #94a3b8;
+    --nhan: #60a5fa;
+    --bong: rgba(0, 0, 0, 0.55);
+  }
+}
+
 @media (max-width: 768px) {
   .thu-vien {
     grid-template-columns: repeat(2, minmax(0, 1fr));
