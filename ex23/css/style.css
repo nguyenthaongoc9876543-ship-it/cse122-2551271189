@@ -69,3 +69,15 @@ body {
 .o-anh:hover img {
   transform: scale(1.12);
 }
+
+.lop-phu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 13px 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 22%);
+}
