@@ -38,11 +38,11 @@ ex22/
 
 | Thành phần | Thuộc tính | Giá trị |
 |---|---|---|
-| Biến màu chế độ Sáng (`:root`) | nền / chữ / thẻ / viền / nhấn | `#ffffff` / `#0f172a` / `#f1f5f9` / `#e2e8f0` / `#2563eb` |
+| Biến màu chế độ Sáng (`:root`) | nền / chữ / thẻ / viền / nhấn / chấm | `#ffffff` / `#0f172a` / `#f1f5f9` / `#e2e8f0` / `#2563eb` / `#ffffff` |
 | Biến màu chế độ Tối (`body.toi`) | nền / chữ / thẻ / viền / nhấn | `#0f172a` / `#e2e8f0` / `#1e293b` / `#334155` / `#60a5fa` |
-| Thanh đầu trang | tiêu đề / nút gạt | "Chế độ Tối / Sáng" 24px đậm; nút gạt 64×32px, chấm tròn trắng 24px |
+| Thanh đầu trang | tiêu đề / nút gạt | "Chế độ Tối / Sáng" 24px đậm; nút gạt 64×32px, chấm tròn trắng 24px (`var(--cham)`) |
 | Thẻ thông tin | nền / viền / bo góc | `var(--the)` / `var(--vien)` / bo góc 10px, tiêu đề 16px `var(--nhan)`, chữ 14px |
-| Chuyển màu | transition | nền/chữ/viền 0.3s ease, chấm gạt 0.25s; tắt khi `prefers-reduced-motion: reduce` |
+| Chuyển màu | transition | nền/chữ/viền 0.3s ease, chấm gạt 0.25s, bật sau khi tải trang (`body.hieu-ung`) để không nhấp nháy khi reload; tắt khi `prefers-reduced-motion: reduce` |
 | Ghi nhớ lựa chọn | localStorage | khóa `theme` (`toi` / `sang`), đọc lại khi tải trang |
 | Mặc định hệ thống | prefers-color-scheme | `dark` dùng bộ biến tối; JS chỉ ghi đè khi người dùng bấm nút |
 | Responsive | breakpoint | ≤ 480px: padding 20px 14px, tiêu đề 20px |
