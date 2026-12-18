@@ -58,10 +58,10 @@ Lớp phủ gradient đáy ảnh — gradient tĩnh, không đặt `transition: 
   display: flex;
   align-items: flex-end;
   padding: 0 13px 12px;
-  color: #ffffff;
+  color: var(--chu-anh);
   font-size: 14px;
   font-weight: bold;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 22%);
+  background: linear-gradient(to top, var(--phu-dam), var(--phu-trong) 22%);
 }
 ```
 
@@ -70,10 +70,11 @@ Lớp phủ gradient đáy ảnh — gradient tĩnh, không đặt `transition: 
 | Thành phần | Thuộc tính | Giá trị |
 |---|---|---|
 | Biến màu (`:root`) | nền / chữ / chữ mờ / nhấn | `#f8fafc` / `#1e293b` / `#64748b` / `#2563eb` |
+| Biến lớp phủ (`:root`) | chữ trên ảnh / gradient | `--chu-anh: #ffffff`, `--phu-dam: rgba(0, 0, 0, 0.75)`, `--phu-trong: rgba(0, 0, 0, 0)` |
 | Lưới ảnh | grid | 3 cột, `gap: 16px`, ô ảnh tỉ lệ 16:9 |
 | Ô ảnh | bo góc / bóng đổ | `--bo-goc: 12px`, `box-shadow: 0 6px 18px` |
 | Ảnh | object-fit / transition | `cover`, `transform 0.4s ease`, hover/focus `scale(1.12)` |
-| Lớp phủ | gradient / chữ | `rgba(0, 0, 0, 0.75)` → trong suốt 22%, chữ trắng 14px đậm |
+| Lớp phủ | gradient / chữ | `var(--phu-dam)` → trong suốt 22%, chữ trắng 14px đậm `var(--chu-anh)` |
 | Dark mode | prefers-color-scheme | nền `#0f172a`, chữ `#e2e8f0`, chữ mờ `#94a3b8`, nhấn `#60a5fa` |
 | Focus bàn phím | focus-visible | outline 2px `var(--nhan)`, ô ảnh có `tabindex="0"` |
 | Giảm chuyển động | prefers-reduced-motion | tắt transition và bỏ zoom |

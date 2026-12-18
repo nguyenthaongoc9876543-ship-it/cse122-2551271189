@@ -3,6 +3,9 @@
   --chu: #1e293b;
   --chu-mo: #64748b;
   --nhan: #2563eb;
+  --chu-anh: #ffffff;
+  --phu-dam: rgba(0, 0, 0, 0.75);
+  --phu-trong: rgba(0, 0, 0, 0);
   --bo-goc: 12px;
   --thoi-gian: 0.4s;
   --bong: rgba(15, 23, 42, 0.18);
@@ -82,10 +85,10 @@ body {
   display: flex;
   align-items: flex-end;
   padding: 0 13px 12px;
-  color: #ffffff;
+  color: var(--chu-anh);
   font-size: 14px;
   font-weight: bold;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 22%);
+  background: linear-gradient(to top, var(--phu-dam), var(--phu-trong) 22%);
 }
 
 @media (prefers-color-scheme: dark) {
