@@ -30,6 +30,7 @@ ex22/
 ├── index.html
 ├── css/style.css
 ├── js/script.js
+├── images/
 ├── package.json
 └── README.md
 ```
