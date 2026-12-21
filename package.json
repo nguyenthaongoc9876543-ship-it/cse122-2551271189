@@ -1,0 +1,11 @@
+{
+  "name": "cse122-2551271189",
+  "version": "1.0.0",
+  "description": "Bài tập môn CSE122 — Lập trình Web (MSSV 2551271189)",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ex24"
+  },
+  "author": "MSSV 2551271189 — CSE122",
+  "license": "UNLICENSED"
+}
