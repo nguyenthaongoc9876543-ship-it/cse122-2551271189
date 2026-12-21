@@ -33,6 +33,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex24/index.html` — Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
+Với bài 24, có thể chạy `npm start` (cần Node.js) để phục vụ `ex24` bằng `npx serve ex24`.
 
 ## Cấu trúc thư mục
 
@@ -43,6 +44,7 @@ cse122-2551271189/
 │   ├── css/style.css   # toàn bộ CSS của bài
 │   └── images/         # hình ảnh của bài
 ├── README.md
+├── package.json
 └── .gitignore
 ```
 

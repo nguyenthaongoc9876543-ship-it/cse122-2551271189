@@ -57,7 +57,8 @@ Các thẻ dùng Flexbox dọc; danh sách quyền lợi `flex: 1` để các n�
 | Nhãn gói | nền / chữ | `#eef2ff` / `#4338ca` |
 | Gói Pro | viền / nâng thẻ | `2px solid #4f46e5` / `translateY(-10px)` |
 | Nút Pro | nền / chữ | `#4f46e5` / `#ffffff` |
-| Responsive | breakpoint | `≤ 768px`: một cột, bỏ transform Pro |
+| Hiệu ứng tải trang | animation | `fadeUp` 0.5s, trễ 0.1s mỗi thẻ |
+| Responsive | breakpoint | `≤ 1024px`: hai cột; `≤ 768px`: một cột, bỏ transform Pro |
 | Accessibility | bàn phím / chuyển động | `:focus-visible` / `prefers-reduced-motion` |
 
 ## Ảnh chụp demo
