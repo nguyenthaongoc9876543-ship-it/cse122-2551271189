@@ -30,6 +30,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex21/index.html` — Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid
 - `ex22/index.html` — Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 - `ex23/index.html` — Bài 23: Thư viện ảnh hiệu ứng Hover
+- `ex24/index.html` — Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 
@@ -92,6 +93,10 @@ cse122-2551271189/
 ### Bài 23 — Thư viện ảnh hiệu ứng Hover
 
 ![Giao diện bài 23 — Thư viện ảnh hiệu ứng Hover](ex23/images/demo.png)
+
+### Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp
+
+![Giao diện bài 24 — Bảng giá 3 gói](ex24/images/demo.png)
 
 ## Author — Tác giả
 
