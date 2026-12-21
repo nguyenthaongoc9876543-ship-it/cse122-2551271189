@@ -202,6 +202,21 @@ body {
   }
 }
 
+@media (max-width: 1024px) {
+  .bang-gia {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .plan {
+    padding: 24px 18px;
+  }
+
+  .plan.hot {
+    transform: none;
+  }
+}
+
 @media (max-width: 768px) {
   .bang-gia {
     grid-template-columns: 1fr;
