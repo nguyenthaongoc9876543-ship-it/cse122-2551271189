@@ -73,6 +73,26 @@ body {
   border-radius: var(--bo-goc);
   padding: 28px 24px;
   box-shadow: 0 6px 18px var(--bong);
+  animation: fadeUp 0.5s ease both;
+}
+
+.plan:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.plan:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .plan.hot {
@@ -195,5 +215,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nut {
     transition: none;
+  }
+
+  .plan {
+    animation: none;
   }
 }
