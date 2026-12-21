@@ -236,3 +236,36 @@ body {
     animation: none;
   }
 }
+
+@media print {
+  :root {
+    --nen-1: #ffffff;
+    --nen-2: #ffffff;
+    --chu: #1e293b;
+    --chu-mo: #64748b;
+    --chu-nhat: #475569;
+    --the: #ffffff;
+    --vien: #e2e8f0;
+    --nhan: #4f46e5;
+    --nhan-nhat: #eef2ff;
+    --nhan-dam: #4338ca;
+    --nut-nen: #f1f5f9;
+    --nut-chu: #1e293b;
+    --nut-nen-hover: #e2e8f0;
+    --nut-hot: #4f46e5;
+    --nut-hot-hover: #4338ca;
+    --chu-trang: #ffffff;
+    --bong: rgba(15, 23, 42, 0.08);
+    --bong-hot: rgba(79, 70, 229, 0.22);
+  }
+
+  .plan {
+    box-shadow: none;
+    animation: none;
+  }
+
+  .plan.hot {
+    transform: none;
+    box-shadow: none;
+  }
+}
