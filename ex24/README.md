@@ -60,6 +60,7 @@ Các thẻ dùng Flexbox dọc; danh sách quyền lợi `flex: 1` để các n�
 | Hiệu ứng tải trang | animation | `fadeUp` 0.5s, trễ 0.1s mỗi thẻ |
 | Responsive | breakpoint | `≤ 1024px`: hai cột; `≤ 768px`: một cột, bỏ transform Pro |
 | Accessibility | bàn phím / chuyển động | `:focus-visible` / `prefers-reduced-motion` |
+| In ấn | `@media print` | nền trắng, bỏ bóng đổ, bỏ nâng thẻ và animation |
 
 ## Ảnh chụp demo
 
