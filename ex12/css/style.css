@@ -151,6 +151,31 @@ body {
   outline-offset: 2px;
 }
 
+.loi {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+  color: var(--do);
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --do: #ef5350;
+    --xanh: #64b5f6;
+    --vien-lich: #455a64;
+    --nen-khung: rgba(24, 33, 43, 0.94);
+    --nen-trang: #1c2733;
+    --chu: #eceff1;
+  }
+
+  body {
+    background-color: #0f1922;
+    background-blend-mode: multiply;
+  }
+}
+
 @media (max-width: 440px) {
   .khung-bai {
     width: auto;
@@ -173,7 +198,8 @@ body {
     box-shadow: none;
   }
 
-  #form-lich {
+  #form-lich,
+  .loi {
     display: none;
   }
 }
