@@ -24,6 +24,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex05/index.html` — Bài 05: Công ty Hoa tươi Nhân Ái
 - `ex08/index.html` — Bài 08: Ai? Cái gì? Ở đâu? ...
 - `ex09/index.html` — Bài 09: Hồ sơ cá nhân trực tuyến (CV Online)
+- `ex12/index.html` — Bài 12: Ứng dụng In lịch tờ theo Ngày – Tháng – Năm
 - `ex18/index.html` — Bài 18: Bông điên điển – Món ngon mùa nước nổi
 - `ex19/index.html` — Bài 19: Mũi Né – Huyền bí và quyến rũ
 - `ex20/index.html` — Bài 20: Hiệu ứng ảnh với CSS Filter
@@ -42,6 +43,7 @@ cse122-2551271189/
 ├── ex01/ ... ex24/     # mỗi bài tập một thư mục
 │   ├── index.html      # trang chính của bài
 │   ├── css/style.css   # toàn bộ CSS của bài
+│   ├── js/script.js    # JavaScript của bài (các bài có xử lý JS)
 │   └── images/         # hình ảnh của bài
 ├── README.md
 ├── package.json
@@ -69,6 +71,10 @@ cse122-2551271189/
 ### Bài 09 — Hồ sơ cá nhân trực tuyến (CV Online)
 
 ![Giao diện bài 09 — Hồ sơ cá nhân trực tuyến](ex09/images/demo.png)
+
+### Bài 12 — Ứng dụng In lịch tờ theo Ngày – Tháng – Năm
+
+![Giao diện bài 12 — Ứng dụng In lịch](ex12/images/demo.png)
 
 ### Bài 18 — Bông điên điển – Món ngon mùa nước nổi
 
