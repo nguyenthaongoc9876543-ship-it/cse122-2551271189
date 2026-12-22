@@ -1,0 +1,179 @@
+:root {
+  --do: #c62828;
+  --xanh: #1565c0;
+  --vien-lich: #cccccc;
+  --nen-khung: rgba(255, 255, 255, 0.94);
+  --nen-trang: #ffffff;
+  --nut-nen: #546e7a;
+  --nut-hover: #455a64;
+  --chu: #000000;
+  --chu-trang: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--chu);
+  background: #eef3f7 url("../images/Nen.gif") repeat;
+}
+
+.khung-bai {
+  width: 420px;
+  margin: 8px auto;
+  padding: 20px;
+  background-color: var(--nen-khung);
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.to-lich {
+  padding: 14px 10px 12px;
+  background-color: var(--nen-trang);
+  border: 1px solid var(--vien-lich);
+  border-radius: 10px;
+  font-family: Cambria, Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  text-align: center;
+}
+
+.nam {
+  font-size: 13px;
+  line-height: 15px;
+  color: var(--do);
+}
+
+.thang {
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--xanh);
+}
+
+.ngay {
+  margin-top: 13px;
+  font-size: 52px;
+  line-height: 40px;
+  color: var(--do);
+}
+
+.thu {
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--xanh);
+}
+
+.chao {
+  margin: 16px 0;
+  font-family: Cambria, Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: bold;
+  line-height: 15px;
+  color: var(--do);
+  text-align: center;
+}
+
+#form-lich {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 0 14px;
+  border: 2px solid var(--xanh);
+  border-radius: 8px;
+  background-color: var(--nen-trang);
+}
+
+.truong {
+  width: 90px;
+  text-align: center;
+}
+
+.truong label {
+  display: block;
+  font-size: 13px;
+  line-height: 15px;
+}
+
+.truong input {
+  display: block;
+  width: 63px;
+  height: 24px;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--vien-lich);
+  border-radius: 5px;
+  background-color: var(--nen-trang);
+  color: var(--chu);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.truong input::-webkit-outer-spin-button,
+.truong input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.truong input:focus-visible {
+  outline: 2px solid var(--xanh);
+  outline-offset: 2px;
+}
+
+.nut {
+  flex-shrink: 0;
+  width: 54px;
+  padding: 6px 11px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--nut-nen);
+  color: var(--chu-trang);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.nut:hover {
+  background-color: var(--nut-hover);
+}
+
+.nut:focus-visible {
+  outline: 2px solid var(--xanh);
+  outline-offset: 2px;
+}
+
+@media (max-width: 440px) {
+  .khung-bai {
+    width: auto;
+    margin: 8px 0;
+  }
+
+  #form-lich {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: var(--nen-trang);
+  }
+
+  .khung-bai {
+    margin: 0 auto;
+    box-shadow: none;
+  }
+
+  #form-lich {
+    display: none;
+  }
+}
