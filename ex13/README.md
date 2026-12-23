@@ -8,7 +8,7 @@ mỗi chữ số là một ảnh `00.gif` … `09.gif` (cao `52px`), dấu hai c
 (`getHours()`, `getMinutes()`, `getSeconds()`) và tự cập nhật mỗi giây bằng `setInterval`
 (1000ms). Thời gian mỗi buổi được tách thành hàng chục và hàng đơn vị
 (`Math.floor(so / 10)` và `so % 10`) để chọn 2 ảnh số tương ứng. Bên dưới là lời chào theo buổi
-("Chào buổi sáng" trước 12h, "Chào buổi chiều" 12h–17h, "Chào buổi tối" từ 18h), cũng được
+("Chào buổi sáng!" trước 12h, "Chào buổi chiều!" 12h–17h, "Chào buổi tối!" từ 18h), cũng được
 làm mới mỗi phút để đúng khi trang mở qua các mốc 12h/18h.
 
 ## Installation — Cài đặt
@@ -71,7 +71,12 @@ const capNhatDongHo = () => {
   });
 };
 
-setInterval(capNhatDongHo, 1000);
+// tự căn nhịp theo giây hệ thống, tránh trôi giờ sau thời gian dài
+const henCapNhatDongHo = () => {
+  capNhatDongHo();
+  setTimeout(henCapNhatDongHo, 1000 - (Date.now() % 1000));
+};
+henCapNhatDongHo();
 ```
 
 ## Thông số thiết kế
@@ -83,11 +88,11 @@ setInterval(capNhatDongHo, 1000);
 | Chữ số | `images/00.gif` … `09.gif` | Ảnh GIF 7 đoạn cao `52px` (rộng tự động theo tỉ lệ gốc), mỗi cụm giờ/phút/giây dùng 2 ảnh |
 | Dấu hai chấm | `images/haicham.gif` | Ảnh GIF cao `52px`, đặt giữa giờ–phút và phút–giây |
 | Lời chào | `.chao` | Thẻ trắng `#ffffff`, bo góc `16px`, `margin: 66px 48px 0`, `padding: 23px 16px`, chữ `#c62828` cỡ `76px`, căn giữa |
-| Cập nhật đồng hồ | `setInterval(capNhatDongHo, 1000)` | Đổi `src` của 8 ảnh mỗi giây theo `getHours()`, `getMinutes()`, `getSeconds()` |
-| Lời chào theo buổi | `new Date().getHours()` | `< 12`: "Chào buổi sáng"; `12–17`: "Chào buổi chiều"; `≥ 18`: "Chào buổi tối"; tự cập nhật mỗi phút bằng `setInterval` |
-| Accessibility | `<h1 class="sr-only">`, `role="img"` | Tiêu đề ẩn cho cấu trúc heading; khối đồng hồ có `aria-label` cập nhật theo giờ thực |
+| Cập nhật đồng hồ | `setTimeout(henCapNhatDongHo, 1000 - Date.now() % 1000)` | Đổi `src` của 8 ảnh mỗi giây theo `getHours()`, `getMinutes()`, `getSeconds()`; tự căn lại theo giây hệ thống nên không trôi nhịp |
+| Lời chào theo buổi | `new Date().getHours()` | `< 12`: "Chào buổi sáng!"; `12–17`: "Chào buổi chiều!"; `≥ 18`: "Chào buổi tối!"; tự cập nhật mỗi phút bằng `setInterval` |
+| Accessibility | `<h1 class="sr-only">`, `role="img"`, `aria-live="polite"` | Tiêu đề ẩn cho cấu trúc heading; khối đồng hồ có `aria-label` cập nhật theo giờ thực; lời chào khai báo `aria-live="polite"` để trình đọc màn hình đọc khi đổi buổi |
 | Dark mode | `@media (prefers-color-scheme: dark)` | Nền `#121212`, thẻ `#1e1e1e`, chữ `#ff8a80`; đồng hồ thêm viền sáng để tách khỏi nền |
-| Responsive | `@media (max-width: 600px)` | Ảnh cao `40px`, khoảng cách `10px`, lời chào `40px`; không có thanh cuộn ngang ở 320px |
+| Responsive | `@media (max-width: 600px)` | Ảnh cao `40px`, khoảng cách `10px`, lời chào `36px`; không có thanh cuộn ngang ở 320px |
 | In ấn | `@media print` | Ép bảng màu sáng và giữ nền đen của đồng hồ khi in |
 
 ## Ảnh chụp giao diện

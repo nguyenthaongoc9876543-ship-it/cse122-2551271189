@@ -51,16 +51,20 @@ const capNhatDongHo = () => {
 
 const capNhatLoiChao = () => {
   const gio = new Date().getHours();
-  let loiChao = "Chào buổi tối";
+  let loiChao = "Chào buổi tối!";
   if (gio < 12) {
-    loiChao = "Chào buổi sáng";
+    loiChao = "Chào buổi sáng!";
   } else if (gio < 18) {
-    loiChao = "Chào buổi chiều";
+    loiChao = "Chào buổi chiều!";
   }
   oLoiChao.textContent = loiChao;
 };
 
-capNhatDongHo();
+const henCapNhatDongHo = () => {
+  capNhatDongHo();
+  setTimeout(henCapNhatDongHo, 1000 - (Date.now() % 1000));
+};
+
+henCapNhatDongHo();
 capNhatLoiChao();
-setInterval(capNhatDongHo, 1000);
 setInterval(capNhatLoiChao, 60 * 1000);

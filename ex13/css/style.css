@@ -3,6 +3,8 @@
   --nen-den: #000000;
   --nen-the: #ffffff;
   --chu-do: #c62828;
+  --bo-goc-dong-ho: 20px;
+  --bo-goc-the: 16px;
 }
 
 * {
@@ -39,7 +41,7 @@ body {
   height: 234px;
   padding-top: 33px;
   background-color: var(--nen-den);
-  border-radius: 20px;
+  border-radius: var(--bo-goc-dong-ho);
 }
 
 .dong-ho img {
@@ -52,7 +54,7 @@ body {
   margin: 66px 48px 0;
   padding: 23px 16px;
   background-color: var(--nen-the);
-  border-radius: 16px;
+  border-radius: var(--bo-goc-the);
   color: var(--chu-do);
   font-size: 76px;
   line-height: 1.15;
@@ -85,7 +87,7 @@ body {
   .chao {
     margin: 32px 16px 0;
     padding: 18px 12px;
-    font-size: 40px;
+    font-size: 36px;
   }
 }
 
