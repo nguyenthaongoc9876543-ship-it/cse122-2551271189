@@ -8,7 +8,7 @@
   --nen-trang-ngoai: #eef0ee;
   --bo-goc-the: 8px;
   --thoi-gian: 0.25s;
-  --bong-the: rgba(27, 94, 32, 0.2);
+  --bong-the: rgba(0, 0, 0, 0.12);
 }
 
 * {
@@ -69,7 +69,7 @@ main {
 .ky-quan:hover,
 .ky-quan:focus-visible {
   border-color: var(--xanh-dam);
-  box-shadow: 0 8px 18px var(--bong-the);
+  box-shadow: 0 8px 20px var(--bong-the);
   transform: translateY(-4px);
 }
 
