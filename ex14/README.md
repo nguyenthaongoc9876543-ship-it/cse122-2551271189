@@ -52,7 +52,7 @@ ex14/
 | Ảnh kỳ quan | `.ky-quan img` | Cao `150px`, `object-fit: cover`, viền dưới `3px solid #2E7D32` |
 | Dữ liệu | `cacKyQuan` (`js/script.js`) | Mảng đối tượng `{ ten, anh, moTa }`; JavaScript dựng 6 thẻ bằng `map` + `createElement` |
 | Responsive | `@media (max-width: 760px)` / `(max-width: 480px)` | 2 cột ở tablet, 1 cột ở màn hình nhỏ; không có thanh cuộn ngang ở 320px |
-| Accessibility | `h1`, `alt`, `aria-label` | Ảnh có `alt` theo tên địa danh, lưới có nhãn mô tả; mỗi thẻ có `tabindex="0"` để nhận `:focus-visible` |
+| Accessibility | `h1`, `alt`, `role="region"`, `aria-label` | Ảnh có `alt` theo tên địa danh; lưới là `<section role="region" aria-label="...">` trong `<main>`; mỗi thẻ có `tabindex="0"` để nhận `:focus-visible` |
 | Tương tác | `.ky-quan:hover`, `.ky-quan:focus-visible` | Nhấc thẻ `translateY(-4px)`, đổ bóng, đổi viền, ảnh `scale(1.05)` trong `overflow: hidden`; tắt chuyển động khi `prefers-reduced-motion: reduce` |
 | Dark mode | `@media (prefers-color-scheme: dark)` | Nền tối `#121812`, thẻ `#1e2720`, chữ `#edf5ee`, tiêu đề/đoạn dẫn xanh nhạt `#a5d6a7`, bóng thẻ tối `rgba(0, 0, 0, 0.55)` |
 | In ấn | `@media print` | Ép nền trắng, giữ màu tiêu đề và ảnh khi in |
