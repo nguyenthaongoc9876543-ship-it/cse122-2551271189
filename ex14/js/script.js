@@ -36,6 +36,7 @@ const oLuoiKyQuan = document.getElementById("luoi-ky-quan");
 const taoTheKyQuan = ({ ten, anh, moTa }, viTri) => {
   const the = document.createElement("article");
   the.className = "ky-quan";
+  the.tabIndex = 0;
 
   const hinh = document.createElement("img");
   hinh.src = `images/${anh}`;
