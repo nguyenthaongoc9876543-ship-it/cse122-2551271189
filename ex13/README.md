@@ -5,8 +5,8 @@
 Trang "Đồng hồ số" hiển thị giờ hiện tại theo định dạng `hh:mm:ss` bằng ảnh GIF 7 đoạn:
 mỗi chữ số là một ảnh `00.gif` … `09.gif` (cao `52px`), dấu hai chấm là ảnh `haicham.gif`,
 đặt trên nền đen. Đồng hồ lấy giờ hệ thống qua `new Date()`
-(`getHours()`, `getMinutes()`, `getSeconds()`) và tự cập nhật mỗi giây bằng `setInterval`
-(1000ms). Thời gian mỗi buổi được tách thành hàng chục và hàng đơn vị
+(`getHours()`, `getMinutes()`, `getSeconds()`) và tự cập nhật mỗi giây bằng bộ hẹn giờ
+căn theo mốc giây hệ thống. Thời gian mỗi buổi được tách thành hàng chục và hàng đơn vị
 (`Math.floor(so / 10)` và `so % 10`) để chọn 2 ảnh số tương ứng. Bên dưới là lời chào theo buổi
 ("Chào buổi sáng!" trước 12h, "Chào buổi chiều!" 12h–17h, "Chào buổi tối!" từ 18h), cũng được
 làm mới mỗi phút để đúng khi trang mở qua các mốc 12h/18h.
