@@ -14,6 +14,18 @@
   box-sizing: border-box;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   margin: 0;
   padding: 8px;
@@ -162,7 +174,7 @@ body {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --do: #ef5350;
+    --do: #ff8a80;
     --xanh: #64b5f6;
     --vien-lich: #455a64;
     --nen-khung: rgba(24, 33, 43, 0.94);
@@ -188,6 +200,15 @@ body {
 }
 
 @media print {
+  :root {
+    --do: #c62828;
+    --xanh: #1565c0;
+    --vien-lich: #cccccc;
+    --nen-khung: rgba(255, 255, 255, 0.94);
+    --nen-trang: #ffffff;
+    --chu: #000000;
+  }
+
   body {
     padding: 0;
     background: var(--nen-trang);
