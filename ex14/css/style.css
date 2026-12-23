@@ -1,0 +1,163 @@
+:root {
+  --xanh-la: #2e7d32;
+  --vang-tuoi: #ffeb3b;
+  --xanh-dam: #1b5e20;
+  --nen-trang: #ffffff;
+  --vien-the: #e0e6df;
+  --chu: #333333;
+  --nen-trang-ngoai: #eef0ee;
+  --bo-goc-the: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--nen-trang-ngoai);
+  color: var(--chu);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.tieu-de {
+  padding: 18px;
+  background-color: var(--xanh-la);
+  color: var(--vang-tuoi);
+  text-align: center;
+}
+
+.tieu-de h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+main {
+  background-color: var(--nen-trang);
+}
+
+.dan-nhap {
+  margin: 0;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--vien-the);
+  color: var(--xanh-dam);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.luoi-ky-quan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 20px 24px;
+}
+
+.ky-quan {
+  overflow: hidden;
+  border: 1px solid var(--vien-the);
+  border-radius: var(--bo-goc-the);
+  background-color: var(--nen-trang);
+}
+
+.ky-quan img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--xanh-la);
+}
+
+.ky-quan-noi-dung {
+  padding: 16px 20px 18px;
+}
+
+.ky-quan h2 {
+  margin: 0 0 6px;
+  color: var(--xanh-dam);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.ky-quan p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --xanh-dam: #a5d6a7;
+    --nen-trang: #1e2720;
+    --vien-the: #47634b;
+    --chu: #edf5ee;
+    --nen-trang-ngoai: #121812;
+  }
+}
+
+@media (max-width: 760px) {
+  .tieu-de h1 {
+    font-size: 25px;
+  }
+
+  .dan-nhap {
+    padding: 13px 16px;
+    font-size: 15px;
+  }
+
+  .luoi-ky-quan {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .ky-quan img {
+    height: 130px;
+  }
+
+  .ky-quan-noi-dung {
+    padding: 12px 14px 14px;
+  }
+
+  .ky-quan h2 {
+    font-size: 16px;
+  }
+
+  .ky-quan p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tieu-de {
+    padding: 14px 12px;
+  }
+
+  .tieu-de h1 {
+    font-size: 21px;
+  }
+
+  .luoi-ky-quan {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  :root {
+    --nen-trang: #ffffff;
+    --nen-trang-ngoai: #ffffff;
+    --chu: #000000;
+  }
+
+  body {
+    background-color: var(--nen-trang-ngoai);
+  }
+
+  .tieu-de,
+  .ky-quan img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
