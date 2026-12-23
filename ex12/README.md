@@ -86,8 +86,8 @@ setInterval(capNhatLoiChao, 60 * 1000);
 | Lời chào theo buổi | `new Date().getHours()` | `< 12`: "Chào buổi sáng!"; `12–17`: "Chào buổi chiều!"; `≥ 18`: "Chào buổi tối!"; tự cập nhật mỗi phút bằng `setInterval` |
 | Dark mode | `@media (prefers-color-scheme: dark)` | Ghi đè biến màu trong `:root` (chữ sáng trên nền tối) và làm tối ảnh nền |
 | Responsive | `@media (max-width: 440px)` | Khung co theo chiều rộng màn hình, biểu mẫu tự xuống dòng, không có thanh cuộn ngang |
-| Accessibility | `:focus-visible`, `<label for>` | Viền focus xanh `2px` cho ô nhập và nút; mỗi ô nhập có nhãn liên kết |
-| In ấn | `@media print` | Nền trắng, bỏ bóng đổ và ẩn biểu mẫu để chỉ in tờ lịch |
+| Accessibility | `:focus-visible`, `<label for>` | Viền focus xanh `2px` cho ô nhập và nút; mỗi ô nhập có nhãn liên kết; tiêu đề `<h1 class="sr-only">` cho cấu trúc heading |
+| In ấn | `@media print` | Ép biến màu về bảng màu sáng, ẩn biểu mẫu và dòng báo lỗi để chỉ in tờ lịch |
 
 ## Ảnh chụp giao diện
 
