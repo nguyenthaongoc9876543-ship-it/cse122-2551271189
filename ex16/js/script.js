@@ -4,6 +4,8 @@ const thanhNhap = document.querySelector(".thanh-nhap");
 const oNhap = document.querySelector("#viec-moi");
 const danhSach = document.querySelector(".danh-sach");
 const chanTrang = document.querySelector(".chan-trang");
+const thongBaoRong = document.querySelector(".danh-sach-rong");
+const viecTheoDong = new WeakMap();
 
 const congViec = [
   { ten: "Đọc chương HTML5 cơ bản", done: true },
@@ -13,7 +15,9 @@ const congViec = [
 
 const capNhatBoDem = () => {
   const conLai = congViec.filter((viec) => !viec.done).length;
-  chanTrang.textContent = `Còn ${conLai} việc chưa hoàn thành`;
+  const thongKe = `Còn ${conLai} việc chưa hoàn thành`;
+  if (chanTrang.textContent !== thongKe) chanTrang.textContent = thongKe;
+  thongBaoRong.hidden = congViec.length !== 0;
 };
 
 const taoDong = (viec) => {
@@ -39,23 +43,33 @@ const taoDong = (viec) => {
   nutXoa.textContent = "Xoá";
   nutXoa.setAttribute("aria-label", `Xoá: ${viec.ten}`);
 
-  oKiem.addEventListener("change", () => {
-    viec.done = oKiem.checked;
-    dong.classList.toggle("done", viec.done);
-    capNhatBoDem();
-  });
-
-  nutXoa.addEventListener("click", () => {
-    const dongKe = dong.nextElementSibling ?? dong.previousElementSibling;
-    congViec.splice(congViec.indexOf(viec), 1);
-    dong.remove();
-    capNhatBoDem();
-    (dongKe?.querySelector(".nut-xoa") ?? oNhap).focus();
-  });
-
   dong.append(nhan, nutXoa);
+  viecTheoDong.set(dong, viec);
   return dong;
 };
+
+danhSach.addEventListener("change", (suKien) => {
+  const oKiem = suKien.target;
+  if (!oKiem.matches(".o-kiem")) return;
+
+  const dong = oKiem.closest("li");
+  const viec = viecTheoDong.get(dong);
+  viec.done = oKiem.checked;
+  dong.classList.toggle("done", viec.done);
+  capNhatBoDem();
+});
+
+danhSach.addEventListener("click", (suKien) => {
+  const nutXoa = suKien.target.closest(".nut-xoa");
+  if (!nutXoa) return;
+
+  const dong = nutXoa.closest("li");
+  const dongKe = dong.nextElementSibling ?? dong.previousElementSibling;
+  congViec.splice(congViec.indexOf(viecTheoDong.get(dong)), 1);
+  dong.remove();
+  capNhatBoDem();
+  (dongKe?.querySelector(".nut-xoa") ?? oNhap).focus();
+});
 
 thanhNhap.addEventListener("submit", (suKien) => {
   suKien.preventDefault();
