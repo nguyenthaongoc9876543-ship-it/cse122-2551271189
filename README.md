@@ -28,6 +28,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex13/index.html` — Bài 13: Đồng hồ số điện tử
 - `ex14/index.html` — Bài 14: 6 kỳ quan thiên nhiên Việt Nam
 - `ex15/index.html` — Bài 15: Máy tính bỏ túi
+- `ex16/index.html` — Bài 16: Danh sách việc cần làm
 - `ex18/index.html` — Bài 18: Bông điên điển – Món ngon mùa nước nổi
 - `ex19/index.html` — Bài 19: Mũi Né – Huyền bí và quyến rũ
 - `ex20/index.html` — Bài 20: Hiệu ứng ảnh với CSS Filter
@@ -90,6 +91,10 @@ cse122-2551271189/
 ### Bài 15 — Máy tính bỏ túi
 
 ![Giao diện bài 15 — Máy tính bỏ túi](ex15/images/demo.png)
+
+### Bài 16 — Danh sách việc cần làm
+
+![Giao diện bài 16 — Danh sách việc cần làm](ex16/images/demo.png)
 
 ### Bài 18 — Bông điên điển – Món ngon mùa nước nổi
 
