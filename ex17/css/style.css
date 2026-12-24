@@ -1,9 +1,12 @@
 :root {
+  color-scheme: light;
   --nen-trang: #fff7ed;
   --nen-the: #ffffff;
   --vien-the: #fed7aa;
   --cam: #c2410c;
   --cam-dam: #9a3412;
+  --chu-tieu-de: var(--cam);
+  --chu-nut: #ffffff;
   --chu: #111827;
   --chu-nhan: #374151;
   --chu-phu: #5b6474;
@@ -44,7 +47,7 @@ main {
 
 h1 {
   margin: 0 0 2px;
-  color: var(--cam);
+  color: var(--chu-tieu-de);
   font-size: 20px;
   line-height: 1.2;
 }
@@ -111,7 +114,7 @@ button {
   border: 0;
   border-radius: 8px;
   background: var(--cam);
-  color: var(--nen-the);
+  color: var(--chu-nut);
   cursor: pointer;
   font: inherit;
 }
@@ -128,6 +131,24 @@ button:not(:disabled):hover {
 .ket-qua:not(:empty) {
   margin-top: 10px;
   color: var(--chu-nhan);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --nen-trang: #171310;
+    --nen-the: #27201c;
+    --vien-the: #805235;
+    --chu-tieu-de: #fdba74;
+    --chu: #fff7ed;
+    --chu-nhan: #f3e5da;
+    --chu-phu: #d2bfb2;
+    --vien-nhap: #a39084;
+    --do: #fca5a5;
+    --hong: #441e24;
+    --xanh: #86efac;
+    --focus: #93c5fd;
+  }
 }
 
 @media (max-width: 420px) {
