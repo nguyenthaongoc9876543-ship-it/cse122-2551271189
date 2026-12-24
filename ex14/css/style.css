@@ -183,7 +183,9 @@ main {
 
 @media print {
   :root {
+    --xanh-dam: #1b5e20;
     --nen-trang: #ffffff;
+    --vien-the: #e0e6df;
     --nen-trang-ngoai: #ffffff;
     --chu: #000000;
   }
