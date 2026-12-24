@@ -167,5 +167,6 @@ document.addEventListener("keydown", (suKien) => {
   const lenh = Object.hasOwn(phimTat, phim) ? phimTat[phim] : phim;
   if (!/^[0-9.+*/%()=-]$/.test(lenh) && lenh !== "clear" && lenh !== "backspace") return;
   suKien.preventDefault();
+  dangDuyetNut = false;
   xuLyPhim(lenh);
 });
