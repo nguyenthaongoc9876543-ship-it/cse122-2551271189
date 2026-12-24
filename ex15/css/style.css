@@ -63,6 +63,7 @@ body {
 }
 
 .phep-tinh {
+  min-width: 0;
   min-height: 1.25em;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -109,6 +110,13 @@ body {
 .bang { background-color: var(--nen-bang); }
 .xoa { background-color: var(--nen-xoa); }
 .rong { grid-column: span 2; }
+
+@media (max-width: 360px) {
+  body { padding: 8px; }
+  .may-tinh { padding: 12px; }
+  .man-hinh { padding-inline: 12px; }
+  .luoi-phim { gap: 7px; }
+}
 
 @media (hover: hover) {
   .luoi-phim button:hover { filter: brightness(1.12); }
