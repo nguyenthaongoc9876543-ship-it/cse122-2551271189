@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biểu mẫu đăng ký tài khoản có phản hồi kiểm tra dữ liệu bằng JavaScript.">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <form class="the-dk" aria-labelledby="tieu-de" novalidate>
+      <h1 id="tieu-de">Đăng ký tài khoản</h1>
+      <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+      <div class="truong">
+        <label for="full-name">Họ và tên</label>
+        <input id="full-name" type="text" autocomplete="name" required minlength="2" aria-describedby="full-name-note">
+        <div class="tb" id="full-name-note" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required aria-describedby="email-note">
+        <div class="tb" id="email-note" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label for="password">Mật khẩu</label>
+        <input id="password" type="password" autocomplete="new-password" required minlength="6" aria-describedby="password-note">
+        <div class="tb" id="password-note" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label for="confirm-password">Xác nhận mật khẩu</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" required aria-describedby="confirm-password-note">
+        <div class="tb" id="confirm-password-note" aria-live="polite"></div>
+      </div>
+
+      <button type="submit" disabled>Đăng ký</button>
+      <div class="ket-qua" role="status"></div>
+    </form>
+  </main>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
