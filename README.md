@@ -29,6 +29,7 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex14/index.html` — Bài 14: 6 kỳ quan thiên nhiên Việt Nam
 - `ex15/index.html` — Bài 15: Máy tính bỏ túi
 - `ex16/index.html` — Bài 16: Danh sách việc cần làm
+- `ex17/index.html` — Bài 17: Kiểm tra dữ liệu biểu mẫu bằng JavaScript
 - `ex18/index.html` — Bài 18: Bông điên điển – Món ngon mùa nước nổi
 - `ex19/index.html` — Bài 19: Mũi Né – Huyền bí và quyến rũ
 - `ex20/index.html` — Bài 20: Hiệu ứng ảnh với CSS Filter
@@ -38,6 +39,9 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex24/index.html` — Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
+Với Bài 17, từ thư mục gốc có thể chạy `npx serve ex17` (cần Node.js và npm).
+Biểu mẫu kiểm tra từng trường khi nhập và kiểm tra lại cả bốn trường khi đăng ký; dữ liệu không được gửi đến máy chủ.
+Tên tệp và thư mục dùng tiếng Anh; tên biến, hàm và lớp CSS của Bài 17 dùng tiếng Việt không dấu.
 Với bài 24, có thể chạy `npm start` (cần Node.js) để phục vụ `ex24` bằng `npx serve ex24`.
 
 ## Cấu trúc thư mục
