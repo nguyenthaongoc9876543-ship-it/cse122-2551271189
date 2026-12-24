@@ -47,7 +47,7 @@ ex14/
 |---|---|---|
 | Dải tiêu đề | `<header>` | Nền `#2E7D32`, chữ vàng `#FFEB3B`, `text-align: center`, `padding: 18px` |
 | Đoạn dẫn nhập | `<p class="dan-nhap">` | Chữ `#1b5e20`, in nghiêng, `padding: 14px 24px`, viền dưới `1px solid #e0e6df` |
-| Lưới 6 kỳ quan | `<div class="luoi-ky-quan">` | `display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px 24px` |
+| Lưới 6 kỳ quan | `<section class="luoi-ky-quan">` | `display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px 24px` |
 | Mỗi thẻ kỳ quan | `<article class="ky-quan">` | Viền `1px solid #e0e6df`, bo góc `8px`, chữ số thứ tự `1.` … `6.` trong `h2` màu `#1b5e20` |
 | Ảnh kỳ quan | `.ky-quan img` | Cao `150px`, `object-fit: cover`, viền dưới `3px solid #2E7D32` |
 | Dữ liệu | `cacKyQuan` (`js/script.js`) | Mảng đối tượng `{ ten, anh, moTa }`; JavaScript dựng 6 thẻ bằng `map` + `createElement` |
@@ -55,7 +55,7 @@ ex14/
 | Accessibility | `h1`, `alt`, `role="region"`, `aria-label` | Ảnh có `alt` theo tên địa danh; lưới là `<section role="region" aria-label="...">` trong `<main>`; mỗi thẻ có `tabindex="0"` để nhận `:focus-visible` |
 | Tương tác | `.ky-quan:hover`, `.ky-quan:focus-visible` | Nhấc thẻ `translateY(-4px)`, đổ bóng, đổi viền, ảnh `scale(1.05)` trong `overflow: hidden`; tắt chuyển động khi `prefers-reduced-motion: reduce` |
 | Dark mode | `@media (prefers-color-scheme: dark)` | Nền tối `#121812`, thẻ `#1e2720`, chữ `#edf5ee`, tiêu đề/đoạn dẫn xanh nhạt `#a5d6a7`, bóng thẻ tối `rgba(0, 0, 0, 0.55)` |
-| In ấn | `@media print` | Ép nền trắng, giữ màu tiêu đề và ảnh khi in |
+| In ấn | `@media print` | Ép lại bảng màu sáng (`#1b5e20`, `#e0e6df`, nền trắng, chữ đen) kể cả khi máy đang bật dark mode; giữ màu tiêu đề và ảnh khi in |
 
 ## Ảnh chụp giao diện
 
