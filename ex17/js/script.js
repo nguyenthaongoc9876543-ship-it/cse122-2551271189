@@ -20,11 +20,16 @@ const quyTac = new Map([
     return xacNhan.value === matKhau.value ? '' : 'Mật khẩu xác nhận không khớp';
   }]
 ]);
+const cacThongBao = new Map();
+
+for (const oNhap of quyTac.keys()) {
+  cacThongBao.set(oNhap, document.getElementById(oNhap.getAttribute('aria-describedby')));
+}
 
 function kiemTra(oNhap) {
   const loi = quyTac.get(oNhap)();
   const hopLe = !loi;
-  const thongBao = document.getElementById(oNhap.getAttribute('aria-describedby'));
+  const thongBao = cacThongBao.get(oNhap);
   const noiDung = hopLe ? '✓ Hợp lệ' : `✗ ${loi}`;
 
   oNhap.classList.toggle('ok', hopLe);
