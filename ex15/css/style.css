@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  --nen-trang: #1a2332;
+  --nen-may: #111827;
+  --nen-man-hinh: #022c22;
+  --chu-man-hinh: #4ade80;
+  --chu-bieu-thuc: #34b863;
+  --nen-so: #25313f;
+  --nen-op: #0d6efd;
+  --nen-bang: #16a34a;
+  --nen-xoa: #dc2626;
+  --chu-so: #e5e7eb;
+  --chu-nut: #ffffff;
+  --vien-focus: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 12px;
+  background: radial-gradient(ellipse at top left, var(--nen-trang), var(--nen-may));
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.an-truc-quan {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.may-tinh {
+  width: min(100%, 320px);
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--nen-may);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.man-hinh {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 80px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  background-color: var(--nen-man-hinh);
+  color: var(--chu-man-hinh);
+  font: 13px/1.25 "Courier New", monospace;
+  text-align: right;
+}
+
+.phep-tinh {
+  min-height: 1.25em;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: var(--chu-bieu-thuc);
+  white-space: nowrap;
+}
+
+.ket-qua {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 34px;
+  font-weight: bold;
+  line-height: 1.05;
+}
+
+.ket-qua.dai {
+  font-size: 20px;
+}
+
+.luoi-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.luoi-phim button {
+  min-width: 0;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--chu-nut);
+  font: 600 20px/1 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.luoi-phim .so {
+  background-color: var(--nen-so);
+  color: var(--chu-so);
+  font-weight: 400;
+}
+
+.op { background-color: var(--nen-op); }
+.bang { background-color: var(--nen-bang); }
+.xoa { background-color: var(--nen-xoa); }
+.rong { grid-column: span 2; }
+
+@media (hover: hover) {
+  .luoi-phim button:hover { filter: brightness(1.12); }
+}
+
+.luoi-phim button:active { filter: brightness(0.85); }
+
+.luoi-phim button:focus-visible {
+  outline: 2px solid var(--vien-focus);
+  outline-offset: 2px;
+}
