@@ -6,7 +6,14 @@
 
 ## Installation — Cài đặt
 
-Không cần cài thư viện. Tải hoặc clone repository, sau đó mở `ex16/index.html` bằng trình duyệt.
+Không cần cài thư viện. Có thể tải hoặc clone repository bằng Git:
+
+```sh
+git clone https://github.com/nguyenthaongoc9876543-ship-it/cse122-2551271189.git
+cd cse122-2551271189
+```
+
+Sau đó mở `ex16/index.html` bằng trình duyệt.
 
 ## Usage — Cách sử dụng
 
@@ -31,7 +38,7 @@ ex16/
 └── README.md
 ```
 
-Ảnh demo chỉ dùng trong README, không được tải trong ứng dụng.
+Ảnh demo chỉ dùng trong README, không được tải trong ứng dụng. Bài 16 dùng `.gitignore` ở thư mục gốc của repository. Giao diện chuyển sang chế độ tối theo cài đặt hệ thống và hiện hướng dẫn thêm việc khi danh sách rỗng.
 
 ## Ảnh chụp giao diện
 
