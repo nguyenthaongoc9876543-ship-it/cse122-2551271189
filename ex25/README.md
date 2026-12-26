@@ -53,7 +53,7 @@ Navbar dùng Drawer, nạp Bootstrap 6 bằng thẻ script dạng module:
 ```html
 <nav class="navbar lg:navbar-expand bg-primary" data-bs-theme="dark">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="#">CSE.TLU Travel</a>
+    <a class="navbar-brand fw-bold" href="#trang-chu">CSE.TLU Travel</a>
     <button class="btn btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Mở menu">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -64,9 +64,9 @@ Navbar dùng Drawer, nạp Bootstrap 6 bằng thẻ script dạng module:
       </div>
       <div class="drawer-body">
         <ul class="nav navbar-nav navs-auto">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Trang chủ</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Điểm đến</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#trang-chu">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diem-den">Điểm đến</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
         </ul>
       </div>
     </dialog>
@@ -105,6 +105,7 @@ Ghi chú kỹ thuật:
 - Breakpoint viết dạng tiền tố `md:col-4` (không phải `col-md-4`); mốc `lg` là 1024px.
 - Phải nạp JS bằng `<script type="module">`, thiếu `type="module"` thì nút thu gọn không hoạt động.
 - Nút hamburger và drawer dùng API mới: `data-bs-toggle="drawer"`, `data-bs-target="#menu"`, `data-bs-dismiss="drawer"`.
+- Mọi liên kết đều trỏ tới anchor có thật trong trang: `#trang-chu` (thân trang), `#diem-den` (lưới điểm đến), `#lien-he` (chân trang) và `#vinh-ha-long`, `#thac-ban-gioc`, `#fansipan` (từng thẻ điểm đến), không còn `href="#"`.
 - Hỗ trợ giao diện tối theo `prefers-color-scheme` và vòng focus bàn phím (`:focus-visible`).
 
 ## Ảnh chụp demo
