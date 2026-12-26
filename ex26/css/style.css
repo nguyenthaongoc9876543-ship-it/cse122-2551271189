@@ -1,0 +1,9 @@
+.club-card {
+  max-width: 720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--bs-control-select-bg-dark);
+  }
+}
