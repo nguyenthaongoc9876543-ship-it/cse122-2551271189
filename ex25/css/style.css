@@ -1,0 +1,124 @@
+:root {
+  --bs-nen-trang: #f8f9fa;
+  --bs-nen-the: #ffffff;
+  --bs-chu-tieu-de: #1d4ed8;
+  --bs-chu-phu: #5b6474;
+  --bs-vien-the: #e6e8ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.bg-light {
+  background-color: var(--bs-nen-trang);
+}
+
+.fs-3 {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.navs-auto {
+  margin-inline-start: 0;
+}
+
+@container (width >= 1024px) {
+  .navbar .navs-auto {
+    margin-inline-start: auto;
+  }
+}
+
+.card-title {
+  margin-bottom: 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.card-text.fs-3 {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.btn-outline-primary {
+  --bs-btn-bg: transparent;
+  --bs-btn-color: var(--bs-primary-bg);
+  --bs-btn-border-color: var(--bs-primary-border);
+  --bs-btn-hover-bg: var(--bs-primary-bg);
+  --bs-btn-hover-color: var(--bs-primary-contrast);
+  --bs-btn-hover-border-color: var(--bs-primary-bg);
+  --bs-btn-active-bg: var(--bs-primary-bg);
+  --bs-btn-active-color: var(--bs-primary-contrast);
+  --bs-btn-active-border-color: var(--bs-primary-bg);
+  --bs-btn-disabled-color: var(--bs-primary-bg);
+  --bs-btn-disabled-border-color: var(--bs-primary-border);
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.navbar-brand {
+  font-size: 1.125rem;
+}
+
+.navbar .nav-link {
+  font-size: 0.9375rem;
+}
+
+.navbar-toggler-icon {
+  background-color: var(--bs-fg-white);
+}
+
+.drawer-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bs-nen-trang: #16181d;
+    --bs-nen-the: #1f2229;
+    --bs-chu-tieu-de: #93c5fd;
+    --bs-chu-phu: #aeb6c5;
+    --bs-vien-the: #333842;
+  }
+
+  body,
+  .bg-light {
+    background-color: var(--bs-nen-trang);
+    color: var(--bs-fg-body);
+  }
+
+  .bg-white {
+    --bs-bg: var(--bs-nen-the);
+    background-color: var(--bs-bg);
+  }
+
+  .card {
+    --bs-card-bg: var(--bs-nen-the);
+    --bs-card-border-color: var(--bs-vien-the);
+    background-color: var(--bs-card-bg);
+  }
+
+  .fs-3,
+  .card-text.fs-3 {
+    color: var(--bs-chu-phu);
+  }
+
+  .card-title {
+    color: var(--bs-fg-body);
+  }
+}
