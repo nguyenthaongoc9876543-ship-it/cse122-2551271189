@@ -37,18 +37,20 @@ Mở trực tiếp tệp `index.html` của bài tương ứng bằng trình duy
 - `ex22/index.html` — Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 - `ex23/index.html` — Bài 23: Thư viện ảnh hiệu ứng Hover
 - `ex24/index.html` — Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp
+- `ex25/index.html` — Bài 25: Trang du lịch với Navbar & Grid
 
 Hoặc dùng Live Server trong VS Code: chuột phải vào `index.html` → `Open with Live Server`.
 Với Bài 17, từ thư mục gốc có thể chạy `npx serve ex17` (cần Node.js và npm).
 Biểu mẫu kiểm tra từng trường khi nhập và kiểm tra lại cả bốn trường khi đăng ký; dữ liệu không được gửi đến máy chủ.
 Tên tệp và thư mục dùng tiếng Anh; tên biến, hàm và lớp CSS của Bài 17 dùng tiếng Việt không dấu.
 Với bài 24, có thể chạy `npm start` (cần Node.js) để phục vụ `ex24` bằng `npx serve ex24`.
+Bài 25 nạp Bootstrap 6.0.0-alpha.2 qua CDN nên cần kết nối mạng khi mở trang.
 
 ## Cấu trúc thư mục
 
 ```
 cse122-2551271189/
-├── ex01/ ... ex24/     # mỗi bài tập một thư mục
+├── ex01/ ... ex25/     # mỗi bài tập một thư mục
 │   ├── index.html      # trang chính của bài
 │   ├── css/style.css   # toàn bộ CSS của bài
 │   ├── js/script.js    # JavaScript của bài (các bài có xử lý JS)
@@ -129,6 +131,10 @@ cse122-2551271189/
 ### Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp
 
 ![Giao diện bài 24 — Bảng giá 3 gói](ex24/images/demo.png)
+
+### Bài 25 — Trang du lịch với Navbar & Grid
+
+![Giao diện bài 25 — Trang du lịch với Navbar & Grid](ex25/images/demo.png)
 
 ## Author — Tác giả
 
