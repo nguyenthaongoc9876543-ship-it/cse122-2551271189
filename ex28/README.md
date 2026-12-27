@@ -12,10 +12,14 @@ chữ xanh `.text-center.fg-primary.fw-bold.mb-9`. Bên dưới chia hai `<secti
 và thông tin hành trình.
 
 Khối trình chiếu `<div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow">`
-bật tự chạy bằng `data-bs-autoplay="true"`. `.carousel-inner` chứa 3 `.carousel-item`
-(mỗi slide thêm `.position-relative`, slide đầu có `.active`), mỗi slide là một ảnh
-`img.d-block.w-100` cao 360px, `object-fit: cover` qua biến `--slide-img-height`, kèm
-`width`/`height` gốc. Chú thích đặt phía dưới ảnh bằng
+bật tự chạy bằng `data-bs-autoplay="true"`. `.carousel-inner` (gắn `aria-live="polite"` để trình đọc
+màn hình được thông báo khi slide đổi) chứa 3 `.carousel-item` (mỗi slide thêm `.position-relative`,
+slide đầu có `.active`), mỗi slide là một ảnh `img.d-block.w-100` cao 360px, `object-fit: cover`
+qua biến `--slide-img-height`, kèm `width`/`height` gốc; ảnh slide 2 và 3 thêm `loading="lazy"`
+để chỉ tải khi cần. File `js/script.js` (nạp bằng `<script src="js/script.js" defer></script>`)
+tắt tự chạy khi hệ điều hành bật chế độ giảm chuyển động (`prefers-reduced-motion: reduce`):
+khi đó thuộc tính `data-bs-autoplay` bị gỡ trước lúc Bootstrap khởi tạo, carousel vẫn chuyển
+slide bình thường bằng nút và chỉ mục. Chú thích đặt phía dưới ảnh bằng
 `div.position-absolute.bottom-0.start-50.translate-middle-x.mb-12.bg-black.bg-opacity-50.fg-white.text-center.rounded.px-7.py-3`
 gồm `h5` tên địa danh và `p.mb-0` mô tả ngắn:
 
@@ -46,12 +50,20 @@ mạng để tải Bootstrap 6.0.0-alpha.2 từ CDN jsDelivr.
 Mở `ex28/index.html` bằng trình duyệt, hoặc dùng Live Server trong VS Code:
 chuột phải vào `index.html` → `Open with Live Server`.
 
+Hoặc chạy máy chủ tĩnh từ thư mục gốc repository (cần Node.js và npm):
+
+```bash
+npx serve ex28
+```
+
 - Carousel tự chuyển slide sau mỗi 5 giây (`data-bs-autoplay="true"`).
 - Bấm nút mũi tên trái/phải ở hai bên ảnh để xem slide trước/tiếp; bấm 3 chấm giữa để nhảy
   tới slide tương ứng. Sau khi người dùng bấm, chế độ tự chạy sẽ dừng.
 - Bấm lần lượt **Giới thiệu**, **Lịch trình**, **Chi phí** để đổi nội dung trong khung bên dưới.
 - Thu hẹp cửa sổ xuống 375px: ảnh, chú thích, nút điều khiển và hàng tab vẫn gọn, không cuộn ngang.
 - Giao diện tự chuyển tối theo cài đặt hệ điều hành (`prefers-color-scheme: dark`).
+- Khi hệ điều hành bật "giảm chuyển động" (`prefers-reduced-motion: reduce`), carousel không tự
+  chạy nhưng vẫn chuyển slide được bằng nút mũi tên và chỉ mục.
 
 ## Cấu trúc thư mục
 
@@ -59,6 +71,7 @@ chuột phải vào `index.html` → `Open with Live Server`.
 ex28/
 ├── index.html
 ├── css/style.css
+├── js/script.js
 ├── images/
 │   ├── 1-vinh-ha-long.jpg
 │   ├── 2-son-doong.jpg
@@ -82,7 +95,7 @@ Carousel với chú thích phủ trên ảnh:
 
 ```html
 <div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow" data-bs-autoplay="true" aria-label="Trình chiếu ảnh điểm đến">
-  <div class="carousel-inner">
+  <div class="carousel-inner" aria-live="polite">
     <div class="carousel-item active position-relative">
       <img class="d-block w-100" src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long" width="1280" height="855">
       <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
@@ -169,6 +182,18 @@ CSS riêng:
 }
 ```
 
+Tắt tự chạy khi người dùng bật giảm chuyển động (nạp trước `</body>`):
+
+```html
+<script src="js/script.js" defer></script>
+```
+
+```js
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.getElementById('trinh').removeAttribute('data-bs-autoplay');
+}
+```
+
 ## Thông số thiết kế
 
 | Thành phần | Lớp Bootstrap 6 | Vai trò & đặc tả kỹ thuật |
@@ -178,9 +203,10 @@ CSS riêng:
 | Nền trang | `body.bg-1.py-9` | Nền xám nhạt (gray-025), đệm trên/dưới 2rem |
 | Tiêu đề trang | `h1.text-center.fg-primary.fw-bold.mb-9` | Căn giữa, chữ xanh dương, đậm, cách carousel 2rem |
 | Carousel | `carousel carousel-overlay slide rounded overflow-hidden shadow` (`#trinh`) | Bo góc, cắt ảnh tràn viền, đổ bóng; `data-bs-autoplay="true"` tự chạy |
-| Danh sách slide | `.carousel-inner` + 3 `.carousel-item` | Slide đầu `.active`; v6 dùng scroll-snap cuộn ngang để chuyển ảnh |
+| Danh sách slide | `.carousel-inner[aria-live="polite"]` + 3 `.carousel-item` | Slide đầu `.active`; `aria-live="polite"` để trình đọc màn hình thông báo khi đổi slide; v6 dùng scroll-snap cuộn ngang để chuyển ảnh |
 | Slide | `.carousel-item.position-relative` | Làm gốc định vị cho chú thích `position-absolute` bên trong |
-| Ảnh slide | `img.d-block.w-100` + CSS riêng | Phủ hết bề ngang, cao 360px, `object-fit: cover`; có `width`/`height` gốc |
+| Ảnh slide | `img.d-block.w-100` + CSS riêng | Phủ hết bề ngang, cao 360px, `object-fit: cover`; có `width`/`height` gốc; slide 2–3 thêm `loading="lazy"` để tối ưu tải ảnh |
+| Tự chạy & giảm chuyển động | `data-bs-autoplay="true"` + `js/script.js` | Tự chạy 5 giây/lần; khi `prefers-reduced-motion: reduce`, script gỡ `data-bs-autoplay` trước lúc Bootstrap khởi tạo nên carousel không tự chạy |
 | Chú thích | `position-absolute.bottom-0.start-50.translate-middle-x.mb-12.bg-black.bg-opacity-50.fg-white.text-center.rounded.px-7.py-3` | Hộp đen mờ đặt giữa, cách đáy 3rem (`mb-12`), trên nền ảnh nên chữ trắng luôn đọc được |
 | Nội dung chú thích | `h5` + `p.mb-0` | Tên địa danh và câu mô tả ngắn, căn giữa |
 | Cụm điều khiển | `.carousel-overlay-controls` | Thanh overlay ở đáy carousel (v6): trước – chỉ mục – tiếp, `z-index` nổi trên ảnh |
@@ -202,7 +228,11 @@ Ghi chú kỹ thuật:
 - Thang khoảng cách ở v6 dùng 0–12: `3 = .5rem`, `5 = 1rem`, `7 = 1.5rem`, `9 = 2rem`,
   `12 = 3rem`. Vì vậy `px-7.py-3` là đệm ngang 1.5rem, dọc 0.5rem; `mb-12` cách đáy 3rem.
 - Ở v6, carousel dùng `scroll-snap` trên `.carousel-inner`; `data-bs-autoplay="true"` đăng ký
-  tự chạy 5 giây/lần và tự dừng khi người dùng bấm nút, chỉ mục hoặc dùng bàn phím.
+  tự chạy 5 giây/lần và tự dừng khi người dùng bấm nút, chỉ mục hoặc dùng bàn phím. Bootstrap 6
+  chỉ giảm hiệu ứng cuộn khi bật `prefers-reduced-motion`, không tự tắt autoplay, nên
+  `js/script.js` (defer) gỡ `data-bs-autoplay` trước sự kiện `load` để không tự chạy.
+- `aria-live="polite"` đặt trên `.carousel-inner` giúp trình đọc màn hình thông báo nội dung mới
+  khi slide chuyển; ảnh slide 2 và 3 dùng `loading="lazy"`, ảnh đầu tải ngay.
 - Tab chỉ cần một `button.nav-link` với `data-bs-toggle="tab"` và `data-bs-target` trỏ tới
   `.tab-pane`; thuộc tính `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`,
   `tabindex` và `aria-labelledby` do Bootstrap tự thêm khi khởi tạo.
