@@ -13,13 +13,16 @@ và thông tin hành trình.
 
 Khối trình chiếu `<div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow">`
 bật tự chạy bằng `data-bs-autoplay="true"`. `.carousel-inner` (gắn `aria-live="polite"` để trình đọc
-màn hình được thông báo khi slide đổi) chứa 3 `.carousel-item` (mỗi slide thêm `.position-relative`,
+màn hình được thông báo khi slide đổi và `tabindex="0"` để vùng cuộn nhận focus bàn phím ở mọi
+trình duyệt) chứa 3 `.carousel-item` (mỗi slide thêm `.position-relative`,
 slide đầu có `.active`), mỗi slide là một ảnh `img.d-block.w-100` cao 360px, `object-fit: cover`
 qua biến `--slide-img-height`, kèm `width`/`height` gốc; ảnh slide 2 và 3 thêm `loading="lazy"`
 để chỉ tải khi cần. File `js/script.js` (nạp bằng `<script src="js/script.js" defer></script>`)
 tắt tự chạy khi hệ điều hành bật chế độ giảm chuyển động (`prefers-reduced-motion: reduce`):
-khi đó thuộc tính `data-bs-autoplay` bị gỡ trước lúc Bootstrap khởi tạo, carousel vẫn chuyển
-slide bình thường bằng nút và chỉ mục. Chú thích đặt phía dưới ảnh bằng
+khi đó thuộc tính `data-bs-autoplay` bị gỡ trước lúc Bootstrap khởi tạo và script tự tạo
+carousel bằng API chính thức `Carousel.getOrCreateInstance(..., { autoplay: false })` (import
+động đúng module CDN), nên carousel không tự chạy nhưng vẫn chuyển slide đồng bộ bằng nút, chỉ
+mục và phím mũi tên. Chú thích đặt phía dưới ảnh bằng
 `div.position-absolute.bottom-0.start-50.translate-middle-x.mb-12.bg-black.bg-opacity-50.fg-white.text-center.rounded.px-7.py-3`
 gồm `h5` tên địa danh và `p.mb-0` mô tả ngắn:
 
@@ -63,7 +66,8 @@ npx serve ex28
 - Thu hẹp cửa sổ xuống 375px: ảnh, chú thích, nút điều khiển và hàng tab vẫn gọn, không cuộn ngang.
 - Giao diện tự chuyển tối theo cài đặt hệ điều hành (`prefers-color-scheme: dark`).
 - Khi hệ điều hành bật "giảm chuyển động" (`prefers-reduced-motion: reduce`), carousel không tự
-  chạy nhưng vẫn chuyển slide được bằng nút mũi tên và chỉ mục.
+  chạy nhưng vẫn chuyển slide được bằng nút mũi tên, chỉ mục và phím mũi tên khi focus vùng ảnh
+  (viền focus xanh hiện quanh khung carousel).
 
 ## Cấu trúc thư mục
 
@@ -83,7 +87,7 @@ ex28/
 
 ## Đoạn mã tiêu biểu
 
-Nạp Bootstrap 6 qua CDN, CSS riêng đặt sau và JavaScript nạp dạng module:
+Nạp Bootstrap 6 qua CDN, CSS riêng đặt sau và JavaScript Bootstrap nạp dạng module:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
@@ -94,8 +98,8 @@ Nạp Bootstrap 6 qua CDN, CSS riêng đặt sau và JavaScript nạp dạng mod
 Carousel với chú thích phủ trên ảnh:
 
 ```html
-<div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow" data-bs-autoplay="true" aria-label="Trình chiếu ảnh điểm đến">
-  <div class="carousel-inner" aria-live="polite">
+<div id="trinh" class="carousel carousel-overlay slide rounded overflow-hidden shadow" data-bs-autoplay="true">
+  <div class="carousel-inner" aria-live="polite" tabindex="0">
     <div class="carousel-item active position-relative">
       <img class="d-block w-100" src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long" width="1280" height="855">
       <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3">
@@ -171,6 +175,11 @@ CSS riêng:
   object-fit: cover;
 }
 
+#trinh:has(.carousel-inner:focus-visible) {
+  outline: var(--bs-focus-ring);
+  outline-offset: var(--bs-focus-ring-offset);
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --panel-border: var(--bs-border-color-translucent);
@@ -190,7 +199,10 @@ Tắt tự chạy khi người dùng bật giảm chuyển động (nạp trư�
 
 ```js
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.getElementById('trinh').removeAttribute('data-bs-autoplay');
+  const trinh = document.getElementById('trinh');
+  trinh.removeAttribute('data-bs-autoplay');
+  import('https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js')
+    .then(({ Carousel }) => Carousel.getOrCreateInstance(trinh, { autoplay: false }));
 }
 ```
 
@@ -203,10 +215,10 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 | Nền trang | `body.bg-1.py-9` | Nền xám nhạt (gray-025), đệm trên/dưới 2rem |
 | Tiêu đề trang | `h1.text-center.fg-primary.fw-bold.mb-9` | Căn giữa, chữ xanh dương, đậm, cách carousel 2rem |
 | Carousel | `carousel carousel-overlay slide rounded overflow-hidden shadow` (`#trinh`) | Bo góc, cắt ảnh tràn viền, đổ bóng; `data-bs-autoplay="true"` tự chạy |
-| Danh sách slide | `.carousel-inner[aria-live="polite"]` + 3 `.carousel-item` | Slide đầu `.active`; `aria-live="polite"` để trình đọc màn hình thông báo khi đổi slide; v6 dùng scroll-snap cuộn ngang để chuyển ảnh |
+| Danh sách slide | `.carousel-inner[aria-live="polite"][tabindex="0"]` + 3 `.carousel-item` | Slide đầu `.active`; `aria-live="polite"` để trình đọc màn hình thông báo khi đổi slide; `tabindex="0"` để vùng cuộn nhận focus bàn phím, `:focus-visible` vẽ viền focus xanh quanh khung carousel; v6 dùng scroll-snap cuộn ngang để chuyển ảnh |
 | Slide | `.carousel-item.position-relative` | Làm gốc định vị cho chú thích `position-absolute` bên trong |
 | Ảnh slide | `img.d-block.w-100` + CSS riêng | Phủ hết bề ngang, cao 360px, `object-fit: cover`; có `width`/`height` gốc; slide 2–3 thêm `loading="lazy"` để tối ưu tải ảnh |
-| Tự chạy & giảm chuyển động | `data-bs-autoplay="true"` + `js/script.js` | Tự chạy 5 giây/lần; khi `prefers-reduced-motion: reduce`, script gỡ `data-bs-autoplay` trước lúc Bootstrap khởi tạo nên carousel không tự chạy |
+| Tự chạy & giảm chuyển động | `data-bs-autoplay="true"` + `js/script.js` | Tự chạy 5 giây/lần; khi `prefers-reduced-motion: reduce`, script gỡ `data-bs-autoplay` và khởi tạo `Carousel` với `autoplay: false` nên carousel không tự chạy nhưng vẫn đủ điều khiển |
 | Chú thích | `position-absolute.bottom-0.start-50.translate-middle-x.mb-12.bg-black.bg-opacity-50.fg-white.text-center.rounded.px-7.py-3` | Hộp đen mờ đặt giữa, cách đáy 3rem (`mb-12`), trên nền ảnh nên chữ trắng luôn đọc được |
 | Nội dung chú thích | `h5` + `p.mb-0` | Tên địa danh và câu mô tả ngắn, căn giữa |
 | Cụm điều khiển | `.carousel-overlay-controls` | Thanh overlay ở đáy carousel (v6): trước – chỉ mục – tiếp, `z-index` nổi trên ảnh |
@@ -230,9 +242,15 @@ Ghi chú kỹ thuật:
 - Ở v6, carousel dùng `scroll-snap` trên `.carousel-inner`; `data-bs-autoplay="true"` đăng ký
   tự chạy 5 giây/lần và tự dừng khi người dùng bấm nút, chỉ mục hoặc dùng bàn phím. Bootstrap 6
   chỉ giảm hiệu ứng cuộn khi bật `prefers-reduced-motion`, không tự tắt autoplay, nên
-  `js/script.js` (defer) gỡ `data-bs-autoplay` trước sự kiện `load` để không tự chạy.
+  `js/script.js` (defer) gỡ `data-bs-autoplay` trước sự kiện `load` rồi tự tạo carousel qua API
+  chính thức (import động đúng module CDN) với `autoplay: false`; nhờ vậy phím mũi tên, nút và
+  chỉ mục vẫn hoạt động đồng bộ mà carousel không tự chạy.
 - `aria-live="polite"` đặt trên `.carousel-inner` giúp trình đọc màn hình thông báo nội dung mới
-  khi slide chuyển; ảnh slide 2 và 3 dùng `loading="lazy"`, ảnh đầu tải ngay.
+  khi slide chuyển; `tabindex="0"` cho phép vùng cuộn ngang nhận focus bàn phím ổn định ở mọi
+  trình duyệt nên phím mũi tên luôn dùng được; khi focus bàn phím, `#trinh:has(.carousel-inner:focus-visible)`
+  vẽ viền focus theo biến `--bs-focus-ring` của Bootstrap 6 ngay bên ngoài khung carousel (chữ
+  trên ảnh sẽ che outline nếu vẽ bên trong `.carousel-inner`); ảnh slide 2 và 3 dùng
+  `loading="lazy"`, ảnh đầu tải ngay.
 - Tab chỉ cần một `button.nav-link` với `data-bs-toggle="tab"` và `data-bs-target` trỏ tới
   `.tab-pane`; thuộc tính `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`,
   `tabindex` và `aria-labelledby` do Bootstrap tự thêm khi khởi tạo.
@@ -241,8 +259,8 @@ Ghi chú kỹ thuật:
   `--bs-border-color-translucent`; nền và chữ toàn trang đổi theo `light-dark()` của Bootstrap 6.
 - Ảnh có `width`/`height` gốc (1280×855, 768×1024, 1280×960) để giảm nhảy bố cục; phần hiển thị
   cố định cao 360px nhờ CSS.
-- Kích thước ảnh chú thích và nút điều khiển giữ đúng thứ tự trước – chỉ mục – tiếp như yêu cầu
-  của đề; đề cập nhật ngày 10/12/2026 từ Bootstrap 5.3 sang Bootstrap 6.
+- Cụm điều khiển phủ trên ảnh giữ đúng thứ tự trước – chỉ mục – tiếp như yêu cầu của đề; đề cập
+  nhật ngày 10/12/2026 từ Bootstrap 5.3 sang Bootstrap 6.
 
 ## Ảnh chụp demo
 
