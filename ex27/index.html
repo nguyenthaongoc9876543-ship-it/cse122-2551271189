@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh lam thắng cảnh — Bài 27</title>
+  <meta name="description" content="Bài 27: Trang sản phẩm du lịch Danh lam thắng cảnh dùng Bootstrap 6 với lưới Card, hộp thoại Dialog và Accordion trên thẻ details.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-1 py-9">
+  <main class="container">
+    <h1 class="visually-hidden">Danh lam thắng cảnh</h1>
+    <section aria-labelledby="tieuDeDanhLam">
+      <h2 class="text-center fg-danger mb-9" id="tieuDeDanhLam">Danh lam thắng cảnh</h2>
+      <div class="row g-7">
+        <div class="col-12 sm:col-6 lg:col-4">
+          <article class="card h-100 shadow-sm">
+            <img class="card-img-top" src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng" width="768" height="1024">
+            <div class="card-body">
+              <h5 class="card-title">Hang Sơn Đoòng</h5>
+              <p class="card-text fg-3">Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.</p>
+              <button class="btn-solid theme-danger mt-auto w-100" type="button" data-bs-toggle="dialog" data-bs-target="#md" data-title="Hang Sơn Đoòng" data-info="Lịch trình 4 ngày 3 đêm khám phá hang động lớn nhất thế giới tại Quảng Bình. Giá vé tham khảo: 72.000.000đ/người.">Chi tiết</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 sm:col-6 lg:col-4">
+          <article class="card h-100 shadow-sm">
+            <img class="card-img-top" src="images/5-mekong.jpg" alt="Đồng bằng sông Cửu Long" width="1280" height="853">
+            <div class="card-body">
+              <h5 class="card-title">Đồng bằng sông Cửu Long</h5>
+              <p class="card-text fg-3">Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.</p>
+              <button class="btn-solid theme-danger mt-auto w-100" type="button" data-bs-toggle="dialog" data-bs-target="#md" data-title="Đồng bằng sông Cửu Long" data-info="Lịch trình 2 ngày 1 đêm đi chợ nổi Cái Răng, thăm miệt vườn trái cây miền Tây. Giá vé tham khảo: 2.500.000đ/người.">Chi tiết</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 sm:col-6 lg:col-4">
+          <article class="card h-100 shadow-sm">
+            <img class="card-img-top" src="images/6-phong-nha.jpg" alt="Động Phong Nha" width="1280" height="763">
+            <div class="card-body">
+              <h5 class="card-title">Động Phong Nha</h5>
+              <p class="card-text fg-3">Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.</p>
+              <button class="btn-solid theme-danger mt-auto w-100" type="button" data-bs-toggle="dialog" data-bs-target="#md" data-title="Động Phong Nha" data-info="Lịch trình 1 ngày khám phá động Phong Nha và đi thuyền trên dòng sông Son. Giá vé tham khảo: 550.000đ/người.">Chi tiết</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Câu hỏi thường gặp">
+      <div class="accordion theme-primary mt-7 shadow-sm" id="ac">
+        <details class="accordion-item" name="ac" open>
+          <summary class="accordion-header">
+            Kinh nghiệm du lịch
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
+          </summary>
+          <div class="accordion-body">Nên đặt vé trước 2 tuần và chuẩn bị trang phục phù hợp theo mùa.</div>
+        </details>
+        <details class="accordion-item" name="ac">
+          <summary class="accordion-header">
+            Chi phí dự kiến
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
+          </summary>
+          <div class="accordion-body">Chi phí trung bình từ 2.500.000đ đến 5.500.000đ/người.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <dialog class="dialog" id="md" aria-labelledby="mdTitle" aria-describedby="mdBody">
+    <header class="dialog-header">
+      <h5 class="dialog-title" id="mdTitle">Hang Sơn Đoòng</h5>
+      <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Đóng"></button>
+    </header>
+    <div class="dialog-body" id="mdBody">Lịch trình 4 ngày 3 đêm khám phá hang động lớn nhất thế giới tại Quảng Bình. Giá vé tham khảo: 72.000.000đ/người.</div>
+    <footer class="dialog-footer">
+      <button class="btn-solid theme-secondary" type="button" data-bs-dismiss="dialog">Đóng</button>
+    </footer>
+  </dialog>
+  <script type="module">
+    const hopThoai = document.getElementById('md');
+
+    hopThoai.addEventListener('show.bs.dialog', (event) => {
+      const nutChiTiet = event.relatedTarget;
+      document.getElementById('mdTitle').textContent = nutChiTiet.dataset.title;
+      document.getElementById('mdBody').textContent = nutChiTiet.dataset.info;
+    });
+  </script>
+</body>
+</html>
