@@ -1,0 +1,24 @@
+:root {
+  --page-max-width: 900px;
+  --slide-img-height: 360px;
+  --panel-border: var(--bs-border-color);
+}
+
+.container {
+  max-width: var(--page-max-width);
+}
+
+.carousel-item img {
+  height: var(--slide-img-height);
+  object-fit: cover;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel-border: var(--bs-border-color-translucent);
+  }
+
+  .tab-content {
+    border-color: var(--panel-border);
+  }
+}
