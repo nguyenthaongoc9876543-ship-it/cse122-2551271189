@@ -1,0 +1,19 @@
+:root {
+  --destination-img-height: 175px;
+  --destination-card-border: var(--bs-border-color);
+}
+
+.card-img-top {
+  height: var(--destination-img-height);
+  object-fit: cover;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --destination-card-border: var(--bs-border-color-translucent);
+  }
+
+  .card {
+    border-color: var(--destination-card-border);
+  }
+}
