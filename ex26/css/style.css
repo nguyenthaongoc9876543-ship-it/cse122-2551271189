@@ -1,9 +1,24 @@
+:root {
+  --club-card-width: 720px;
+  --club-card-border: var(--bs-border-color);
+}
+
 .club-card {
-  max-width: 720px;
+  max-width: var(--club-card-width);
+  border-color: var(--club-card-border);
+}
+
+select.form-control {
+  --club-select-icon: var(--bs-control-select-bg);
+  background-image: var(--club-select-icon);
 }
 
 @media (prefers-color-scheme: dark) {
+  :root {
+    --club-card-border: var(--bs-border-color-translucent);
+  }
+
   select.form-control {
-    background-image: var(--bs-control-select-bg-dark);
+    --club-select-icon: var(--bs-control-select-bg-dark);
   }
 }
