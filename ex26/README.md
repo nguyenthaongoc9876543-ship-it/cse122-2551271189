@@ -9,10 +9,13 @@ căn giữa trang bằng `mx-auto`, có header nền xanh lá chữ trắng đ�
 Thân thẻ `.card-body.p-7` chứa `form#frmClb.row.g-5` dùng lưới 12 cột: hai ô đầu
 (Họ và tên, Mã sinh viên) và hai ô tiếp theo (Email, Lớp) chia đôi bằng `.md:col-6`
 từ 768px trở lên, dưới 768px xếp dọc. Mỗi trường là một `.form-field` (nhãn
-`.form-label.fw-semibold` ở trên, điều khiển ở dưới). Ba radio kỹ năng nằm ngang
-trong khối `.d-flex.flex-wrap.gap-7`; ô cam kết dùng `input.check` đặt thẳng trên
-thẻ input. Hai nút hành động dùng `.btn-solid.theme-secondary` (Nhập lại) và
-`.btn-solid.theme-success` (Đăng ký ngay).
+`.form-label.fw-semibold` ở trên, điều khiển ở dưới). Ba radio kỹ năng nằm trong
+`<fieldset class="col-12 form-group">` với `<legend>` "Kỹ năng yêu thích" và khối
+`.d-flex.flex-wrap.gap-7`; ô cam kết nằm trong `<fieldset class="col-12 form-field">`
+có `<legend class="visually-hidden">`. Trang có cấu trúc semantic `<main>` bọc
+`.container` và `<section class="card club-card">` cho khu vực biểu mẫu. Hai nút hành
+động dùng `.btn-solid.theme-secondary` (Nhập lại) và `.btn-solid.theme-success`
+(Đăng ký ngay).
 
 `js/script.js` chặn tải lại trang khi gửi, kiểm tra `checkValidity()`, ghi dòng
 "Đăng ký thành công: Họ tên (Mã SV - Lớp) | Kỹ năng: ..." vào hộp
@@ -58,7 +61,7 @@ Nạp Bootstrap 6 bằng thẻ script dạng module rồi mới nạp `js/script
 <link rel="stylesheet" href="css/style.css">
 ...
 <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/script.js"></script>
+<script src="js/script.js" defer></script>
 ```
 
 Hai cột đầu của lưới biểu mẫu:
@@ -73,6 +76,16 @@ Hai cột đầu của lưới biểu mẫu:
     <label class="form-label fw-semibold" for="maSv">Mã sinh viên</label>
     <input class="form-control" type="text" id="maSv" name="maSv" placeholder="2251172001" autocomplete="off" inputmode="numeric" required>
   </div>
+  <fieldset class="col-12 form-group">
+    <legend class="form-label fw-semibold">Kỹ năng yêu thích</legend>
+    <div class="d-flex flex-wrap gap-7">
+      <div class="form-field">
+        <input class="radio" type="radio" name="kn" id="knHtml" value="HTML5 / CSS3" checked>
+        <label for="knHtml">HTML5 / CSS3</label>
+      </div>
+      ...
+    </div>
+  </fieldset>
 </form>
 ```
 
@@ -114,12 +127,14 @@ bieuMau.addEventListener('submit', (e) => {
 
 | Thành phần | Lớp Bootstrap 6 | Vai trò & đặc tả kỹ thuật |
 |---|---|---|
-| Thẻ biểu mẫu | `card club-card shadow-sm mx-auto` | Giới hạn `max-width: 720px` khai báo trong `css/style.css`, căn giữa trang |
+| Cấu trúc trang | `<main>` > `.container` > `<section class="card club-card">` | Vùng nội dung chính và khu vực biểu mẫu đúng thẻ semantic |
+| Thẻ biểu mẫu | `card club-card shadow-sm mx-auto` | Giới hạn `max-width: 720px` qua biến `--club-card-width` trong `css/style.css`, căn giữa trang |
 | Header thẻ | `card-header bg-success fg-contrast-success fw-bold fs-lg` | Nền xanh lá, chữ trắng, in đậm, cỡ lớn |
 | Khung trường | `form-field` + `form-label fw-semibold` | Lưới CSS xếp nhãn trên điều khiển, khoảng cách 0.5rem; nhãn in đậm vừa |
 | Ô nhập văn bản | `form-control` | Rộng 100%, bo góc, vòng sáng (focus ring) khi nhập |
 | Danh sách thả xuống | `form-control` trên `<select>` | Cùng kiểu với ô nhập, có mũi tên SVG của Bootstrap (v6 bỏ `.form-select`) |
 | Radio / Checkbox | `radio`, `check` đặt thẳng trên `<input>` | Trong `.form-field`, ô chọn ở cột 1, nhãn ở cột 2; không cần lớp bọc `.form-check` |
+| Nhóm lựa chọn | `<fieldset>` + `<legend>` | Nhóm radio dùng `<legend>` "Kỹ năng yêu thích"; ô cam kết dùng `<legend class="visually-hidden">` |
 | Radio nằm ngang | `d-flex flex-wrap gap-7` | Ba lựa chọn trên cùng một dòng, cách nhau 1.5rem |
 | Lưới biểu mẫu | `row g-5` + `md:col-6` / `col-12` | Khoảng cách 1rem; chia đôi từ md (≥ 768px), mục dài trải 100% |
 | Nút bấm | `btn-solid theme-secondary`, `btn-solid theme-success` | Nút nền đặc xám nhạt / xanh lá (v6 không cần lớp `.btn`) |
@@ -129,10 +144,10 @@ Ghi chú kỹ thuật:
 
 - Bootstrap 6 đổi thang khoảng cách: `3 = 0.5rem`, `5 = 1rem`, `7 = 1.5rem`; breakpoint viết dạng tiền tố `md:col-6` (không phải `col-md-6`).
 - Thuộc tính `data-bs-validate` trên `<form>` chỉ tô đỏ ô bắt buộc sau khi người dùng đã tương tác (`:user-invalid`) — không còn lớp `.was-validated`.
-- Phải nạp `bootstrap.bundle.min.js` bằng `<script type="module">`; `js/script.js` là script thường nạp sau, chạy khi DOM đã sẵn sàng.
+- Phải nạp `bootstrap.bundle.min.js` bằng `<script type="module">`; `js/script.js` là script thường nạp sau có `defer`, chạy khi DOM đã sẵn sàng.
 - Hộp kết quả `#ketQua` ẩn sẵn bằng `d-none`; JS bỏ `d-none` khi hợp lệ. Nút "Nhập lại" có `type="reset"`, sự kiện `reset` của form ẩn lại hộp thông báo.
 - Ô Họ và tên, Mã sinh viên, Email có thêm `autocomplete` (`name`, `off`, `email`) và `inputmode` (`numeric`, `email`) để nhập liệu thuận tiện trên thiết bị di động.
-- Giao diện tối tự động theo `prefers-color-scheme` nhờ `light-dark()` của Bootstrap 6; `css/style.css` thêm `@media (prefers-color-scheme: dark)` để đổi mũi tên `<select>` sang bản màu sáng (`--bs-control-select-bg-dark`).
+- `css/style.css` khai báo biến CSS trong `:root` (`--club-card-width`, `--club-card-border`) và biến `--club-select-icon` cho mũi tên `<select>`. Giao diện tối tự động theo `prefers-color-scheme` nhờ `light-dark()` của Bootstrap 6; khối `@media (prefers-color-scheme: dark)` đổi mũi tên `<select>` sang bản màu sáng (`--bs-control-select-bg-dark`) và viền thẻ sang `--bs-border-color-translucent`.
 - Đề cập nhật ngày 10/12/2026 từ Bootstrap 5.3 sang Bootstrap 6.
 
 ## Ảnh chụp demo
