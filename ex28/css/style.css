@@ -1,7 +1,6 @@
 :root {
   --page-max-width: 900px;
   --slide-img-height: 360px;
-  --panel-border: var(--bs-border-color);
 }
 
 .container {
@@ -16,14 +15,4 @@
 #trinh:has(.carousel-inner:focus-visible) {
   outline: var(--bs-focus-ring);
   outline-offset: var(--bs-focus-ring-offset);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --panel-border: var(--bs-border-color-translucent);
-  }
-
-  .tab-content {
-    border-color: var(--panel-border);
-  }
 }
